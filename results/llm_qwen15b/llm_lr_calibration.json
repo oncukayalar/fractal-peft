@@ -1,0 +1,93 @@
+{
+  "selected": {
+    "lora:element": 0.003,
+    "sparse:element": 0.003,
+    "sparse:block16": 0.003
+  },
+  "records": [
+    {
+      "family": "lora:element",
+      "lr": 0.0001,
+      "val_exact_match": 0.125,
+      "val_nll": 0.0747546282800593,
+      "wall_sec": 33.583281753992196
+    },
+    {
+      "family": "lora:element",
+      "lr": 0.0003,
+      "val_exact_match": 0.3958333333333333,
+      "val_nll": 0.034209986137653074,
+      "wall_sec": 33.19025929697091
+    },
+    {
+      "family": "lora:element",
+      "lr": 0.001,
+      "val_exact_match": 0.5729166666666666,
+      "val_nll": 0.022861836883993278,
+      "wall_sec": 33.56870849704137
+    },
+    {
+      "family": "lora:element",
+      "lr": 0.003,
+      "val_exact_match": 0.7083333333333334,
+      "val_nll": 0.01465014371671602,
+      "wall_sec": 33.308458428015
+    },
+    {
+      "family": "sparse:element",
+      "lr": 0.0001,
+      "val_exact_match": 0.19791666666666666,
+      "val_nll": 0.06540268344504648,
+      "wall_sec": 96.48661547497613
+    },
+    {
+      "family": "sparse:element",
+      "lr": 0.0003,
+      "val_exact_match": 0.3229166666666667,
+      "val_nll": 0.038329539678097754,
+      "wall_sec": 36.3157332460396
+    },
+    {
+      "family": "sparse:element",
+      "lr": 0.001,
+      "val_exact_match": 0.5833333333333334,
+      "val_nll": 0.023457115599697605,
+      "wall_sec": 36.36906042700866
+    },
+    {
+      "family": "sparse:element",
+      "lr": 0.003,
+      "val_exact_match": 0.7083333333333334,
+      "val_nll": 0.014858354272283271,
+      "wall_sec": 36.26461615000153
+    },
+    {
+      "family": "sparse:block16",
+      "lr": 0.0001,
+      "val_exact_match": 0.14583333333333334,
+      "val_nll": 0.07134858288150166,
+      "wall_sec": 33.63304298801813
+    },
+    {
+      "family": "sparse:block16",
+      "lr": 0.0003,
+      "val_exact_match": 0.375,
+      "val_nll": 0.034870984183388326,
+      "wall_sec": 33.75838961300906
+    },
+    {
+      "family": "sparse:block16",
+      "lr": 0.001,
+      "val_exact_match": 0.6354166666666666,
+      "val_nll": 0.020049483668390055,
+      "wall_sec": 34.164583865960594
+    },
+    {
+      "family": "sparse:block16",
+      "lr": 0.003,
+      "val_exact_match": 0.71875,
+      "val_nll": 0.01732940390986367,
+      "wall_sec": 33.770052975043654
+    }
+  ]
+}

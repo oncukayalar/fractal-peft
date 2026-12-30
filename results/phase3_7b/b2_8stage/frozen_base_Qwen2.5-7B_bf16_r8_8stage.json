@@ -1,0 +1,19 @@
+{
+  "mode_tag": "Qwen2.5-7B_bf16_r8_8stage",
+  "model_name": "Qwen/Qwen2.5-7B",
+  "quantize_4bit": false,
+  "domain_accuracies": {
+    "t1_sql": 0.0,
+    "t2_clinical": 0.0,
+    "t3_tool_api": 0.0,
+    "t4_titan": 0.0,
+    "t5_cypher_graph": 0.0,
+    "t6_sec_firewall": 0.0,
+    "t7_k8s_manifest": 0.0,
+    "t8_promql_telemetry": 0.0
+  },
+  "math_retention_acc": 1.0,
+  "wikitext_ppl": 10.315402211791339,
+  "mmlu_acc": 0.64,
+  "gsm8k_acc": 0.73
+}

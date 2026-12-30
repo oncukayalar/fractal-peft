@@ -1,0 +1,252 @@
+\begin{thebibliography}{32}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{Hu2022LoRA}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2022.
+
+\bibitem[Biderman et~al.(2024)Biderman, Portes, {Gonz{\'a}lez Ortiz}, Paul,
+  Greengard, Jennings, King, Havens, Chiley, Frankle, Blakeney, and
+  Cunningham]{Biderman2024LoRALearnsLess}
+Dan Biderman, Jacob Portes, Jos{\'e}~Javier {Gonz{\'a}lez Ortiz}, Mansheej
+  Paul, Philip Greengard, Connor Jennings, Daniel King, Sam Havens, Vitaliy
+  Chiley, Jonathan Frankle, Cody Blakeney, and John~P. Cunningham.
+\newblock {LoRA} learns less and forgets less.
+\newblock \emph{Transactions on Machine Learning Research (TMLR)}, 2024.
+
+\bibitem[Sung et~al.(2021)Sung, Nair, and Raffel]{Sung2021FishMask}
+Yi-Lin Sung, Varun Nair, and Colin~A. Raffel.
+\newblock Training neural networks with fixed sparse masks.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~34, pages 24193--24205, 2021.
+
+\bibitem[Wilkinson and Willemsen(1983)]{WilkinsonWillemsen1983}
+David Wilkinson and Jorge~F. Willemsen.
+\newblock Invasion percolation: {A} new form of percolation theory.
+\newblock \emph{Journal of Physics A: Mathematical and General}, 16\penalty0
+  (14):\penalty0 3365--3376, 1983.
+\newblock \doi{10.1088/0305-4470/16/14/028}.
+
+\bibitem[Bak et~al.(1987)Bak, Tang, and Wiesenfeld]{BakTangWiesenfeld1987}
+Per Bak, Chao Tang, and Kurt Wiesenfeld.
+\newblock Self-organized criticality: An explanation of the $1/f$ noise.
+\newblock \emph{Physical Review Letters}, 59\penalty0 (4):\penalty0 381--384,
+  1987.
+\newblock \doi{10.1103/PhysRevLett.59.381}.
+
+\bibitem[Kayalar and Erzan(1999)]{KayalarErzan1999}
+{\"O}nc{\"u} Kayalar and Ay{\c{s}}e Erzan.
+\newblock Dynamics of pinned interfaces with inertia.
+\newblock \emph{Physical Review E}, 60\penalty0 (6):\penalty0 7600--7603, 1999.
+\newblock \doi{10.1103/PhysRevE.60.7600}.
+
+\bibitem[Tillet et~al.(2019)Tillet, Kung, and Cox]{Tillet2019Triton}
+Philippe Tillet, H.~T. Kung, and David Cox.
+\newblock Triton: An intermediate language and compiler for tiled neural
+  network computations.
+\newblock In \emph{Proceedings of the 3rd ACM SIGPLAN International Workshop on
+  Machine Learning and Programming Languages (MAPL)}, pages 10--19, 2019.
+\newblock \doi{10.1145/3315508.3329973}.
+
+\bibitem[Yang et~al.(2024{\natexlab{a}})Yang, Yang, Zhang, Hui, Zheng, Yu, Li,
+  Liu, Huang, Wei, et~al.]{Qwen25Report2024}
+An~Yang, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo~Zheng, Bowen Yu,
+  Chengyuan Li, Dayiheng Liu, Fei Huang, Haoran Wei, et~al.
+\newblock {Qwen2.5} technical report.
+\newblock \emph{arXiv preprint arXiv:2412.15115}, 2024{\natexlab{a}}.
+
+\bibitem[Jiang et~al.(2023)Jiang, Sablayrolles, Mensch, Bamford, Chaplot,
+  de~las Casas, Bressand, Lengyel, Lample, Saulnier, {Renard Lavaud}, Lachaux,
+  Stock, Le~Scao, Lavril, Wang, Lacroix, and El~Sayed]{Jiang2023Mistral}
+Albert~Q. Jiang, Alexandre Sablayrolles, Arthur Mensch, Chris Bamford,
+  Devendra~Singh Chaplot, Diego de~las Casas, Florian Bressand, Gianna Lengyel,
+  Guillaume Lample, Lucile Saulnier, L{\'e}lio {Renard Lavaud}, Marie-Anne
+  Lachaux, Pierre Stock, Teven Le~Scao, Thibaut Lavril, Thomas Wang,
+  Timoth{\'e}e Lacroix, and William El~Sayed.
+\newblock {Mistral 7B}.
+\newblock \emph{arXiv preprint arXiv:2310.06825}, 2023.
+
+\bibitem[Hendrycks et~al.(2021)Hendrycks, Burns, Basart, Zou, Mazeika, Song,
+  and Steinhardt]{Hendrycks2021MMLU}
+Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn
+  Song, and Jacob Steinhardt.
+\newblock Measuring massive multitask language understanding.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2021.
+
+\bibitem[Cobbe et~al.(2021)Cobbe, Kosaraju, Bavarian, Chen, Jun, Kaiser,
+  Plappert, Tworek, Hilton, Nakano, Hesse, and Schulman]{Cobbe2021GSM8K}
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun,
+  {\L}ukasz Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro
+  Nakano, Christopher Hesse, and John Schulman.
+\newblock Training verifiers to solve math word problems.
+\newblock \emph{arXiv preprint arXiv:2110.14168}, 2021.
+
+\bibitem[Guo et~al.(2021)Guo, Rush, and Kim]{Guo2021DiffPruning}
+Demi Guo, Alexander~M. Rush, and Yoon Kim.
+\newblock Parameter-efficient transfer learning with {Diff Pruning}.
+\newblock In \emph{Annual Meeting of the Association for Computational
+  Linguistics (ACL)}, pages 4884--4896, 2021.
+
+\bibitem[Xu et~al.(2021)Xu, Luo, Zhang, Tan, Chang, Huang, and
+  Huang]{Xu2021ChildTuning}
+Runxin Xu, Fuli Luo, Zhiyuan Zhang, Chuanqi Tan, Baobao Chang, Songfang Huang,
+  and Fei Huang.
+\newblock Raise a child in large language model: Towards effective and
+  generalizable fine-tuning.
+\newblock In \emph{Conference on Empirical Methods in Natural Language
+  Processing (EMNLP)}, pages 9514--9528, 2021.
+
+\bibitem[Ansell et~al.(2022)Ansell, Ponti, Korhonen, and
+  Vuli{\'c}]{Ansell2022ComposableSFT}
+Alan Ansell, Edoardo~Maria Ponti, Anna Korhonen, and Ivan Vuli{\'c}.
+\newblock Composable sparse fine-tuning for cross-lingual transfer.
+\newblock In \emph{Annual Meeting of the Association for Computational
+  Linguistics (ACL)}, pages 1778--1796, 2022.
+
+\bibitem[Evci et~al.(2020)Evci, Gale, Menick, Castro, and Elsen]{Evci2020RigL}
+Utku Evci, Trevor Gale, Jacob Menick, Pablo~Samuel Castro, and Erich Elsen.
+\newblock Rigging the lottery: Making all tickets winners.
+\newblock In \emph{Proceedings of the International Conference on Machine
+  Learning (ICML)}, pages 2943--2952, 2020.
+
+\bibitem[Ansell et~al.(2024)Ansell, Vuli{\'c}, Sterz, Korhonen, and
+  Ponti]{Ansell2024SpIEL}
+Alan Ansell, Ivan Vuli{\'c}, Hannah Sterz, Anna Korhonen, and Edoardo~Maria
+  Ponti.
+\newblock Scaling sparse fine-tuning to large language models.
+\newblock \emph{arXiv preprint arXiv:2401.16405}, 2024.
+
+\bibitem[He et~al.(2025)He, Li, Jiang, and Miller]{He2025SMT}
+Haoze He, Juncheng~B. Li, Xuan Jiang, and Heather Miller.
+\newblock {SMT}: Fine-tuning large language models with sparse matrices.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2025.
+
+\bibitem[Yang et~al.(2024{\natexlab{b}})Yang, Leng, Guo, Zhao, Nakada, Zhang,
+  Yao, and Chen]{Yang2024S2FT}
+Xinyu Yang, Jixuan Leng, Geyang Guo, Jiawei Zhao, Ryumei Nakada, Linjun Zhang,
+  Huaxiu Yao, and Beidi Chen.
+\newblock {S$^2$FT}: Efficient, scalable and generalizable {LLM} fine-tuning by
+  structured sparsity.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~37, pages 59912--59947, 2024{\natexlab{b}}.
+
+\bibitem[Nikdan et~al.(2024)Nikdan, Tabesh, Crn{\v{c}}evi{\'c}, and
+  Alistarh]{Nikdan2024RoSA}
+Mahdi Nikdan, Soroush Tabesh, Elvir Crn{\v{c}}evi{\'c}, and Dan Alistarh.
+\newblock {RoSA}: Accurate parameter-efficient fine-tuning via robust
+  adaptation.
+\newblock In \emph{Proceedings of the International Conference on Machine
+  Learning (ICML)}, volume 235, pages 38187--38206, 2024.
+
+\bibitem[Tanaka et~al.(2020)Tanaka, Kunin, Yamins, and
+  Ganguli]{Tanaka2020SynFlow}
+Hidenori Tanaka, Daniel Kunin, Daniel L.~K. Yamins, and Surya Ganguli.
+\newblock Pruning neural networks without any data by iteratively conserving
+  synaptic flow.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~33, pages 6377--6389, 2020.
+
+\bibitem[Prabhu et~al.(2018)Prabhu, Varma, and
+  Namboodiri]{Prabhu2018DeepExpander}
+Ameya Prabhu, Girish Varma, and Anoop Namboodiri.
+\newblock {Deep Expander Networks}: Efficient deep networks from graph theory.
+\newblock In \emph{Proceedings of the European Conference on Computer Vision
+  (ECCV)}, pages 20--36, 2018.
+
+\bibitem[Kirkpatrick et~al.(2017)Kirkpatrick, Pascanu, Rabinowitz, Veness,
+  Desjardins, Rusu, Milan, Quan, Ramalho, Grabska-Barwi{\'n}ska, Hassabis,
+  Clopath, Kumaran, and Hadsell]{Kirkpatrick2017EWC}
+James Kirkpatrick, R{\u{a}}zvan Pascanu, Neil Rabinowitz, Joel Veness,
+  Guillaume Desjardins, Andrei~A. Rusu, Kieran Milan, John Quan, Tiago Ramalho,
+  Agnieszka Grabska-Barwi{\'n}ska, Demis Hassabis, Claudia Clopath, Dharshan
+  Kumaran, and Raia Hadsell.
+\newblock Overcoming catastrophic forgetting in neural networks.
+\newblock \emph{Proceedings of the National Academy of Sciences (PNAS)},
+  114\penalty0 (13):\penalty0 3521--3526, 2017.
+\newblock \doi{10.1073/pnas.1611835114}.
+
+\bibitem[Lin et~al.(2025)Lin, Zettlemoyer, Ghosh, Yih, Markosyan, Berges, and
+  O{\u{g}}uz]{Lin2025SparseMemoryFT}
+Jessy Lin, Luke Zettlemoyer, Gargi Ghosh, Wen-Tau Yih, Aram Markosyan,
+  Vincent-Pierre Berges, and Barlas O{\u{g}}uz.
+\newblock Continual learning via {Sparse Memory Finetuning}.
+\newblock \emph{arXiv preprint arXiv:2510.15103}, 2025.
+
+\bibitem[Fiedler(1973)]{Fiedler1973Algebraic}
+Miroslav Fiedler.
+\newblock Algebraic connectivity of graphs.
+\newblock \emph{Czechoslovak Mathematical Journal}, 23\penalty0 (2):\penalty0
+  298--305, 1973.
+
+\bibitem[Roy and Vetterli(2007)]{RoyVetterli2007Erank}
+Olivier Roy and Martin Vetterli.
+\newblock The effective rank: A measure of effective dimensionality.
+\newblock In \emph{Proceedings of the 15th European Signal Processing
+  Conference (EUSIPCO)}, pages 606--610, 2007.
+
+\bibitem[Todorov et~al.(2012)Todorov, Erez, and Tassa]{Todorov2012MuJoCo}
+Emanuel Todorov, Tom Erez, and Yuval Tassa.
+\newblock {MuJoCo}: A physics engine for model-based control.
+\newblock In \emph{IEEE/RSJ International Conference on Intelligent Robots and
+  Systems (IROS)}, pages 5026--5033, 2012.
+
+\bibitem[Dosovitskiy et~al.(2021)Dosovitskiy, Beyer, Kolesnikov, Weissenborn,
+  Zhai, Unterthiner, Dehghani, Minderer, Heigold, Gelly, Uszkoreit, and
+  Houlsby]{Dosovitskiy2021ViT}
+Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn,
+  Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg
+  Heigold, Sylvain Gelly, Jakob Uszkoreit, and Neil Houlsby.
+\newblock An image is worth $16\times 16$ words: Transformers for image
+  recognition at scale.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2021.
+
+\bibitem[Helber et~al.(2019)Helber, Bischke, Dengel, and
+  Borth]{Helber2019EuroSAT}
+Patrick Helber, Benjamin Bischke, Andreas Dengel, and Damian Borth.
+\newblock {EuroSAT}: A novel dataset and deep learning benchmark for land use
+  and land cover classification.
+\newblock \emph{IEEE Journal of Selected Topics in Applied Earth Observations
+  and Remote Sensing}, 12\penalty0 (7):\penalty0 2217--2226, 2019.
+\newblock \doi{10.1109/JSTARS.2019.2918242}.
+
+\bibitem[Cimpoi et~al.(2014)Cimpoi, Maji, Kokkinos, Mohamed, and
+  Vedaldi]{Cimpoi2014DTD}
+Mircea Cimpoi, Subhransu Maji, Iasonas Kokkinos, Sammy Mohamed, and Andrea
+  Vedaldi.
+\newblock Describing textures in the wild.
+\newblock In \emph{Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition (CVPR)}, pages 3606--3613, 2014.
+\newblock \doi{10.1109/CVPR.2014.461}.
+
+\bibitem[Merity et~al.(2017)Merity, Xiong, Bradbury, and
+  Socher]{Merity2017PointerSentinel}
+Stephen Merity, Caiming Xiong, James Bradbury, and Richard Socher.
+\newblock Pointer sentinel mixture models.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2017.
+
+\bibitem[Loshchilov and Hutter(2019)]{Loshchilov2019AdamW}
+Ilya Loshchilov and Frank Hutter.
+\newblock Decoupled weight decay regularization.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2019.
+
+\bibitem[Dettmers et~al.(2023)Dettmers, Pagnoni, Holtzman, and
+  Zettlemoyer]{Dettmers2023QLoRA}
+Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer.
+\newblock {QLoRA}: Efficient finetuning of quantized {LLMs}.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~36, pages 10088--10115, 2023.
+
+\end{thebibliography}

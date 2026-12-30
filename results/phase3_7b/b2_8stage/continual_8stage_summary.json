@@ -1,0 +1,428 @@
+{
+  "gpu_name": "NVIDIA GeForce RTX 4080 SUPER",
+  "total_trajectories": 12,
+  "stages": [
+    "t1_sql",
+    "t2_clinical",
+    "t3_tool_api",
+    "t4_titan",
+    "t5_cypher_graph",
+    "t6_sec_firewall",
+    "t7_k8s_manifest",
+    "t8_promql_telemetry"
+  ],
+  "lr_provenance": {
+    "source_path": "results/phase3_7b/out/lr_calibration_7b.json",
+    "mode_key": "Qwen2.5-7B_bf16_r8",
+    "used_fallback": false,
+    "resolved_lrs": {
+      "lora": 0.0003,
+      "rosa_hybrid_b8": 0.0001,
+      "depin_global_b8": 0.001,
+      "depin_vein_b8": 0.001
+    }
+  },
+  "base_metrics": {
+    "mode_tag": "Qwen2.5-7B_bf16_r8_8stage",
+    "model_name": "Qwen/Qwen2.5-7B",
+    "quantize_4bit": false,
+    "domain_accuracies": {
+      "t1_sql": 0.0,
+      "t2_clinical": 0.0,
+      "t3_tool_api": 0.0,
+      "t4_titan": 0.0,
+      "t5_cypher_graph": 0.0,
+      "t6_sec_firewall": 0.0,
+      "t7_k8s_manifest": 0.0,
+      "t8_promql_telemetry": 0.0
+    },
+    "math_retention_acc": 1.0,
+    "wikitext_ppl": 10.315402211791339,
+    "mmlu_acc": 0.64,
+    "gsm8k_acc": 0.73
+  },
+  "methods": {
+    "lora": {
+      "n_seeds": 3,
+      "trainable_params_per_stage": 20185088,
+      "lr": 0.0003,
+      "solidification_mode": "global",
+      "final_avg_acc_mean": 0.3796875,
+      "final_avg_acc_std": 0.007760241888412162,
+      "diag_acc_mean": 0.7526041666666666,
+      "diag_acc_std": 0.01952951381172154,
+      "bwt_mean": -0.4261904761904762,
+      "bwt_std": 0.017086547731437245,
+      "max_forgetting_mean": 1.0,
+      "max_forgetting_std": 0.0,
+      "mmlu_mean": 0.6316666666666667,
+      "mmlu_std": 0.004714045207910321,
+      "gsm8k_mean": 0.7933333333333333,
+      "gsm8k_std": 0.009428090415820642,
+      "math_ret_mean": 1.0,
+      "wiki_ppl_mean": 11.043683215226899,
+      "wiki_ppl_std": 0.038600714879799804,
+      "mean_tile_collision_rate": null,
+      "std_tile_collision_rate": null,
+      "mean_mmlu_curve": [
+        0.64,
+        0.64,
+        0.6333333333333333,
+        0.6316666666666667
+      ]
+    },
+    "rosa_hybrid_b8": {
+      "n_seeds": 3,
+      "trainable_params_per_stage": 20185088,
+      "lr": 0.0001,
+      "solidification_mode": "global",
+      "final_avg_acc_mean": 0.3598958333333333,
+      "final_avg_acc_std": 0.048148217703831514,
+      "diag_acc_mean": 0.8197916666666666,
+      "diag_acc_std": 0.021053523886883068,
+      "bwt_mean": -0.5255952380952381,
+      "bwt_std": 0.05686938529760094,
+      "max_forgetting_mean": 0.9791666666666666,
+      "max_forgetting_std": 0.015590239111558084,
+      "mmlu_mean": 0.6266666666666666,
+      "mmlu_std": 0.006236095644623242,
+      "gsm8k_mean": 0.79,
+      "gsm8k_std": 0.016329931618554536,
+      "math_ret_mean": 1.0,
+      "wiki_ppl_mean": 18.102732840588757,
+      "wiki_ppl_std": 0.7500581599327221,
+      "mean_tile_collision_rate": 0.5062959335519922,
+      "std_tile_collision_rate": 0.0014693294277966784,
+      "mean_mmlu_curve": [
+        0.6383333333333333,
+        0.625,
+        0.62,
+        0.6266666666666666
+      ]
+    },
+    "depin_global_b8": {
+      "n_seeds": 3,
+      "trainable_params_per_stage": 20185088,
+      "lr": 0.001,
+      "solidification_mode": "global",
+      "final_avg_acc_mean": 0.5593750000000001,
+      "final_avg_acc_std": 0.014712965512318285,
+      "diag_acc_mean": 0.8192708333333334,
+      "diag_acc_std": 0.01085034721666646,
+      "bwt_mean": -0.2970238095238095,
+      "bwt_std": 0.018973068393463344,
+      "max_forgetting_mean": 0.9666666666666667,
+      "max_forgetting_std": 0.04714045207910316,
+      "mmlu_mean": 0.65,
+      "mmlu_std": 0.012247448713915901,
+      "gsm8k_mean": 0.7999999999999999,
+      "gsm8k_std": 0.029439202887759464,
+      "math_ret_mean": 1.0,
+      "wiki_ppl_mean": 10.616590788556492,
+      "wiki_ppl_std": 0.027834282381343636,
+      "mean_tile_collision_rate": 0.03519324100378788,
+      "std_tile_collision_rate": 0.0011451820289377795,
+      "mean_mmlu_curve": [
+        0.66,
+        0.65,
+        0.6466666666666666,
+        0.65
+      ]
+    },
+    "depin_vein_b8": {
+      "n_seeds": 3,
+      "trainable_params_per_stage": 20185088,
+      "lr": 0.001,
+      "solidification_mode": "invaded",
+      "final_avg_acc_mean": 0.5427083333333333,
+      "final_avg_acc_std": 0.021130690390729977,
+      "diag_acc_mean": 0.8244791666666668,
+      "diag_acc_std": 0.01069929092925741,
+      "bwt_mean": -0.32202380952380955,
+      "bwt_std": 0.03457508507489908,
+      "max_forgetting_mean": 0.9,
+      "max_forgetting_std": 0.12416387021459453,
+      "mmlu_mean": 0.6350000000000001,
+      "mmlu_std": 0.010801234497346443,
+      "gsm8k_mean": 0.7600000000000001,
+      "gsm8k_std": 0.0355902608401044,
+      "math_ret_mean": 1.0,
+      "wiki_ppl_mean": 10.635290868957274,
+      "wiki_ppl_std": 0.06173774664114593,
+      "mean_tile_collision_rate": 0.0,
+      "std_tile_collision_rate": 0.0,
+      "mean_mmlu_curve": [
+        0.6433333333333334,
+        0.64,
+        0.6416666666666666,
+        0.6350000000000001
+      ]
+    }
+  },
+  "paired_tests": {
+    "depin_vein_b8_vs_depin_global_b8_avg_acc": {
+      "mean_a": 0.5427083333333333,
+      "std_a": 0.021130690390729977,
+      "mean_b": 0.5593750000000001,
+      "std_b": 0.014712965512318285,
+      "diff_mean": -0.01666666666666668,
+      "p_ttest": 0.47869183003913995
+    },
+    "depin_vein_b8_vs_depin_global_b8_bwt": {
+      "mean_a": -0.32202380952380955,
+      "std_a": 0.03457508507489908,
+      "mean_b": -0.2970238095238095,
+      "std_b": 0.018973068393463344,
+      "diff_mean": -0.025000000000000022,
+      "p_ttest": 0.40012241150795513
+    },
+    "depin_vein_b8_vs_depin_global_b8_diag_acc": {
+      "mean_a": 0.8244791666666668,
+      "std_a": 0.01069929092925741,
+      "mean_b": 0.8192708333333334,
+      "std_b": 0.01085034721666646,
+      "diff_mean": 0.005208333333333333,
+      "p_ttest": 0.3774271936353078
+    },
+    "depin_vein_b8_vs_depin_global_b8_wiki_ppl": {
+      "mean_a": 10.635290868957274,
+      "std_a": 0.06173774664114593,
+      "mean_b": 10.616590788556492,
+      "std_b": 0.027834282381343636,
+      "diff_mean": 0.018700080400781378,
+      "p_ttest": 0.6942674808392754
+    },
+    "depin_vein_b8_vs_depin_global_b8_mmlu": {
+      "mean_a": 0.6350000000000001,
+      "std_a": 0.010801234497346443,
+      "mean_b": 0.65,
+      "std_b": 0.012247448713915901,
+      "diff_mean": -0.015000000000000013,
+      "p_ttest": 0.035098718645984656
+    },
+    "depin_vein_b8_vs_depin_global_b8_gsm8k": {
+      "mean_a": 0.7600000000000001,
+      "std_a": 0.0355902608401044,
+      "mean_b": 0.7999999999999999,
+      "std_b": 0.029439202887759464,
+      "diff_mean": -0.04,
+      "p_ttest": 0.2697032566597787
+    },
+    "depin_vein_b8_vs_depin_global_b8_collision_rate": {
+      "mean_a": 0.0,
+      "std_a": 0.0,
+      "mean_b": 0.03519324100378788,
+      "std_b": 0.0011451820289377795,
+      "diff_mean": -0.03519324100378788,
+      "p_ttest": 0.000529000163518035
+    },
+    "depin_vein_b8_vs_lora_avg_acc": {
+      "mean_a": 0.5427083333333333,
+      "std_a": 0.021130690390729977,
+      "mean_b": 0.3796875,
+      "std_b": 0.007760241888412162,
+      "diff_mean": 0.16302083333333328,
+      "p_ttest": 0.014538531064016326
+    },
+    "depin_vein_b8_vs_lora_bwt": {
+      "mean_a": -0.32202380952380955,
+      "std_a": 0.03457508507489908,
+      "mean_b": -0.4261904761904762,
+      "std_b": 0.017086547731437245,
+      "diff_mean": 0.10416666666666662,
+      "p_ttest": 0.030333253211152076
+    },
+    "depin_vein_b8_vs_lora_diag_acc": {
+      "mean_a": 0.8244791666666668,
+      "std_a": 0.01069929092925741,
+      "mean_b": 0.7526041666666666,
+      "std_b": 0.01952951381172154,
+      "diff_mean": 0.07187500000000006,
+      "p_ttest": 0.022382373302881325
+    },
+    "depin_vein_b8_vs_lora_wiki_ppl": {
+      "mean_a": 10.635290868957274,
+      "std_a": 0.06173774664114593,
+      "mean_b": 11.043683215226899,
+      "std_b": 0.038600714879799804,
+      "diff_mean": -0.4083923462696249,
+      "p_ttest": 0.010397023097015571
+    },
+    "depin_vein_b8_vs_lora_mmlu": {
+      "mean_a": 0.6350000000000001,
+      "std_a": 0.010801234497346443,
+      "mean_b": 0.6316666666666667,
+      "std_b": 0.004714045207910321,
+      "diff_mean": 0.003333333333333336,
+      "p_ttest": 0.7735445931710808
+    },
+    "depin_vein_b8_vs_lora_gsm8k": {
+      "mean_a": 0.7600000000000001,
+      "std_a": 0.0355902608401044,
+      "mean_b": 0.7933333333333333,
+      "std_b": 0.009428090415820642,
+      "diff_mean": -0.03333333333333336,
+      "p_ttest": 0.37742719363530974
+    },
+    "depin_vein_b8_vs_rosa_hybrid_b8_avg_acc": {
+      "mean_a": 0.5427083333333333,
+      "std_a": 0.021130690390729977,
+      "mean_b": 0.3598958333333333,
+      "std_b": 0.048148217703831514,
+      "diff_mean": 0.18281250000000002,
+      "p_ttest": 0.012332873081675723
+    },
+    "depin_vein_b8_vs_rosa_hybrid_b8_bwt": {
+      "mean_a": -0.32202380952380955,
+      "std_a": 0.03457508507489908,
+      "mean_b": -0.5255952380952381,
+      "std_b": 0.05686938529760094,
+      "diff_mean": 0.2035714285714286,
+      "p_ttest": 0.006275707652693576
+    },
+    "depin_vein_b8_vs_rosa_hybrid_b8_diag_acc": {
+      "mean_a": 0.8244791666666668,
+      "std_a": 0.01069929092925741,
+      "mean_b": 0.8197916666666666,
+      "std_b": 0.021053523886883068,
+      "diff_mean": 0.004687500000000067,
+      "p_ttest": 0.6964375341902973
+    },
+    "depin_vein_b8_vs_rosa_hybrid_b8_wiki_ppl": {
+      "mean_a": 10.635290868957274,
+      "std_a": 0.06173774664114593,
+      "mean_b": 18.102732840588757,
+      "std_b": 0.7500581599327221,
+      "diff_mean": -7.467441971631483,
+      "p_ttest": 0.00477233608508209
+    },
+    "depin_vein_b8_vs_rosa_hybrid_b8_mmlu": {
+      "mean_a": 0.6350000000000001,
+      "std_a": 0.010801234497346443,
+      "mean_b": 0.6266666666666666,
+      "std_b": 0.006236095644623242,
+      "diff_mean": 0.00833333333333334,
+      "p_ttest": 0.2998599579859952
+    },
+    "depin_vein_b8_vs_rosa_hybrid_b8_gsm8k": {
+      "mean_a": 0.7600000000000001,
+      "std_a": 0.0355902608401044,
+      "mean_b": 0.79,
+      "std_b": 0.016329931618554536,
+      "diff_mean": -0.030000000000000027,
+      "p_ttest": 0.4078434745362079
+    },
+    "depin_vein_b8_vs_rosa_hybrid_b8_collision_rate": {
+      "mean_a": 0.0,
+      "std_a": 0.0,
+      "mean_b": 0.5062959335519922,
+      "std_b": 0.0014693294277966784,
+      "diff_mean": -0.5062959335519922,
+      "p_ttest": 4.211111455442059e-06
+    },
+    "depin_global_b8_vs_lora_avg_acc": {
+      "mean_a": 0.5593750000000001,
+      "std_a": 0.014712965512318285,
+      "mean_b": 0.3796875,
+      "std_b": 0.007760241888412162,
+      "diff_mean": 0.17968749999999997,
+      "p_ttest": 0.0021105020888272106
+    },
+    "depin_global_b8_vs_lora_bwt": {
+      "mean_a": -0.2970238095238095,
+      "std_a": 0.018973068393463344,
+      "mean_b": -0.4261904761904762,
+      "std_b": 0.017086547731437245,
+      "diff_mean": 0.12916666666666662,
+      "p_ttest": 0.0016100682010413577
+    },
+    "depin_global_b8_vs_lora_diag_acc": {
+      "mean_a": 0.8192708333333334,
+      "std_a": 0.01085034721666646,
+      "mean_b": 0.7526041666666666,
+      "std_b": 0.01952951381172154,
+      "diff_mean": 0.06666666666666672,
+      "p_ttest": 0.010335573686864283
+    },
+    "depin_global_b8_vs_lora_wiki_ppl": {
+      "mean_a": 10.616590788556492,
+      "std_a": 0.027834282381343636,
+      "mean_b": 11.043683215226899,
+      "std_b": 0.038600714879799804,
+      "diff_mean": -0.4270924266704063,
+      "p_ttest": 0.010403036039867947
+    },
+    "depin_global_b8_vs_lora_mmlu": {
+      "mean_a": 0.65,
+      "std_a": 0.012247448713915901,
+      "mean_b": 0.6316666666666667,
+      "std_b": 0.004714045207910321,
+      "diff_mean": 0.01833333333333335,
+      "p_ttest": 0.2566888837605654
+    },
+    "depin_global_b8_vs_lora_gsm8k": {
+      "mean_a": 0.7999999999999999,
+      "std_a": 0.029439202887759464,
+      "mean_b": 0.7933333333333333,
+      "std_b": 0.009428090415820642,
+      "diff_mean": 0.006666666666666636,
+      "p_ttest": 0.829748693848251
+    },
+    "depin_global_b8_vs_rosa_hybrid_b8_avg_acc": {
+      "mean_a": 0.5593750000000001,
+      "std_a": 0.014712965512318285,
+      "mean_b": 0.3598958333333333,
+      "std_b": 0.048148217703831514,
+      "diff_mean": 0.19947916666666668,
+      "p_ttest": 0.027182165295526726
+    },
+    "depin_global_b8_vs_rosa_hybrid_b8_bwt": {
+      "mean_a": -0.2970238095238095,
+      "std_a": 0.018973068393463344,
+      "mean_b": -0.5255952380952381,
+      "std_b": 0.05686938529760094,
+      "diff_mean": 0.22857142857142862,
+      "p_ttest": 0.024236045341123773
+    },
+    "depin_global_b8_vs_rosa_hybrid_b8_diag_acc": {
+      "mean_a": 0.8192708333333334,
+      "std_a": 0.01085034721666646,
+      "mean_b": 0.8197916666666666,
+      "std_b": 0.021053523886883068,
+      "diff_mean": -0.0005208333333332668,
+      "p_ttest": 0.9754928459302095
+    },
+    "depin_global_b8_vs_rosa_hybrid_b8_wiki_ppl": {
+      "mean_a": 10.616590788556492,
+      "std_a": 0.027834282381343636,
+      "mean_b": 18.102732840588757,
+      "std_b": 0.7500581599327221,
+      "diff_mean": -7.486142052032264,
+      "p_ttest": 0.005271855901287428
+    },
+    "depin_global_b8_vs_rosa_hybrid_b8_mmlu": {
+      "mean_a": 0.65,
+      "std_a": 0.012247448713915901,
+      "mean_b": 0.6266666666666666,
+      "std_b": 0.006236095644623242,
+      "diff_mean": 0.023333333333333355,
+      "p_ttest": 0.10739260171132638
+    },
+    "depin_global_b8_vs_rosa_hybrid_b8_gsm8k": {
+      "mean_a": 0.7999999999999999,
+      "std_a": 0.029439202887759464,
+      "mean_b": 0.79,
+      "std_b": 0.016329931618554536,
+      "diff_mean": 0.009999999999999972,
+      "p_ttest": 0.7851655377881707
+    },
+    "depin_global_b8_vs_rosa_hybrid_b8_collision_rate": {
+      "mean_a": 0.03519324100378788,
+      "std_a": 0.0011451820289377795,
+      "mean_b": 0.5062959335519922,
+      "std_b": 0.0014693294277966784,
+      "diff_mean": -0.4711026925482044,
+      "p_ttest": 1.5370283338241538e-05
+    }
+  }
+}

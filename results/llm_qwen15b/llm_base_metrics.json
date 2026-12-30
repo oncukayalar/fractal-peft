@@ -1,0 +1,9 @@
+{
+  "exact_match_acc": 0.0,
+  "step1_acc": 0.0,
+  "completion_nll": 1.4918239322909528,
+  "completion_ppl": 4.4451958657952195,
+  "wikitext_nll": 2.849182079276102,
+  "wikitext_ppl": 17.27364758666758,
+  "std_math_retention_acc": 1.0
+}

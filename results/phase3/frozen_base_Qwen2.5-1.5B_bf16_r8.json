@@ -1,0 +1,13 @@
+{
+  "mode_tag": "Qwen2.5-1.5B_bf16_r8",
+  "model_name": "Qwen/Qwen2.5-1.5B",
+  "quantize_4bit": false,
+  "domain_accuracies": {
+    "t1_sql": 0.0,
+    "t2_clinical": 0.0,
+    "t3_tool_api": 0.0,
+    "t4_titan": 0.0
+  },
+  "math_retention_acc": 1.0,
+  "wikitext_ppl": 16.644490963692117
+}

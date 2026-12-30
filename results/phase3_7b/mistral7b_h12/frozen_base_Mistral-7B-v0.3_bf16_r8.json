@@ -1,0 +1,15 @@
+{
+  "mode_tag": "Mistral-7B-v0.3_bf16_r8",
+  "model_name": "mistralai/Mistral-7B-v0.3",
+  "quantize_4bit": false,
+  "domain_accuracies": {
+    "t1_sql": 0.0,
+    "t2_clinical": 0.0,
+    "t3_tool_api": 0.0,
+    "t4_titan": 0.0
+  },
+  "mmlu_acc": 0.545,
+  "gsm8k_acc": 0.35,
+  "math_retention_acc": 1.0,
+  "wikitext_ppl": 11.84815447012092
+}

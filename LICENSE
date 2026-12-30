@@ -1,0 +1,84 @@
+Fractal-PEFT Academic & Non-Commercial Research License
+
+Copyright (c) 2026 Öncü Kayalar. All rights reserved.
+
+1. Scope and Companion Preprint Exception
+
+This License governs all source code, Triton and Numba kernels, scripts,
+configurations, animations, visual guides, and benchmark artifacts distributed
+in this repository (collectively, the "Software").
+
+The companion scientific manuscript (paper/main.pdf and paper/MANUSCRIPT.md) is
+not governed by this Software License and may be shared, reproduced, and cited
+separately under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). As stated in
+Section 2(b)(2) of CC BY 4.0, no patent or trademark rights are licensed or
+waived by CC BY 4.0.
+
+2. Permitted Academic and Non-Commercial Research Use
+
+Subject to strict compliance with all terms of this License, Öncü Kayalar (the
+"Licensor") grants you a royalty-free, non-exclusive, non-transferable,
+non-sublicensable, revocable copyright license to download, view, execute,
+modify, and redistribute the Software solely for non-commercial academic
+research, peer-review verification, classroom teaching, and personal study.
+
+Any copy or derivative work of the Software that you redistribute must include
+this License verbatim, retain all copyright and patent-pending notices without
+alteration, and clearly indicate any modifications you made.
+
+3. Prohibition of Commercial Use
+
+No commercial, business, or revenue-related use of the Software is permitted
+without a separate, prior written commercial license agreement signed by the
+Licensor. Prohibited uses without a commercial license include, without
+limitation:
+
+  (a) incorporating the Software, its kernels, or its derived adapters into any
+      commercial product, service, software offering, or hosted API/SaaS;
+  (b) performing paid consulting, contract research, or client deliverables
+      using the Software;
+  (c) internal corporate research and development, benchmarking for product
+      decisions, or production model fine-tuning, merging, quantization, or
+      deployment at or on behalf of any for-profit entity; and
+  (d) training, adapting, fine-tuning, or distributing model weights intended
+      for commercial sale, monetization, or commercial deployment.
+
+4. Explicit Patent Reservation (No Commercial Patent License Granted)
+
+NOTICE: The methods, algorithms, data structures, sparse-mask synthesis
+procedures, obstacle-solidification mechanisms, block-sparse kernels,
+quantized merging procedures, and systems implemented or described in this
+repository are the subject of pending patent protection, including Dutch
+Priority Application No. 4003652 (filed 24 December 2026) and any related
+national, regional, or international (PCT) applications claiming priority
+thereto.
+
+Nothing in this License grants, implies, creates by estoppel, or exhausts any
+commercial patent license, covenant not to sue, or right to make, use, sell,
+offer to sell, import, or otherwise practice any patented invention for
+commercial purposes—whether using this Software, a modified version, or an
+independent re-implementation.
+
+Any limited patent permission that may be implied solely to execute the
+Software in strict compliance with Section 2 for non-commercial academic
+evaluation terminates automatically, immediately, and without notice upon
+(i) any breach of this License, or (ii) your institution, affiliate, or you
+initiating, participating in, or assisting any patent-infringement claim,
+invalidity challenge, or opposition against the Licensor or any patent or
+patent application claiming priority from the filings listed above.
+
+5. No Warranty and Limitation of Liability
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT. IN NO EVENT
+SHALL THE LICENSOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING
+FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
+
+6. Commercial Licensing Inquiries
+
+For commercial, enterprise, hardware, or OEM licensing inquiries, please
+contact Öncü Kayalar via https://github.com/oncukayalar.

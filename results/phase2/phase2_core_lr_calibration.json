@@ -1,0 +1,8 @@
+{
+  "symbolic:hybrid:element": 0.003,
+  "symbolic:hybrid:block16": 0.003,
+  "dtd:hybrid:element": 0.001,
+  "dtd:hybrid:block16": 0.003,
+  "eurosat:hybrid:element": 0.003,
+  "eurosat:hybrid:block16": 0.001
+}

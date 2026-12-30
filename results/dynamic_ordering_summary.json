@@ -1,0 +1,806 @@
+{
+  "total_runs": 160,
+  "wall_minutes": 0.0009214081335812807,
+  "comparisons": [
+    {
+      "task": "symbolic",
+      "family": "fractal_ip",
+      "granularity": "element",
+      "rank": 8,
+      "f": 1.0,
+      "grad_ordered_mean": 0.492578125,
+      "grad_ordered_std": 0.04103701079370685,
+      "static_ordered_mean": 0.48515625,
+      "static_ordered_std": 0.02002691365407592,
+      "permuted_mean": 0.5048828125,
+      "permuted_std": 0.013852049395700894,
+      "grad_vs_static": {
+        "mean_diff": 0.007421875,
+        "std_diff": 0.02738974925511025,
+        "t_pvalue": 0.6166339377860165,
+        "wilcoxon_pvalue": 0.625
+      },
+      "grad_vs_permuted": {
+        "mean_diff": -0.0123046875,
+        "std_diff": 0.030624850525783186,
+        "t_pvalue": 0.4666797178953877,
+        "wilcoxon_pvalue": 0.625
+      }
+    },
+    {
+      "task": "symbolic",
+      "family": "fractal_ip",
+      "granularity": "element",
+      "rank": 8,
+      "f": 4.2,
+      "grad_ordered_mean": 0.5140625,
+      "grad_ordered_std": 0.01604180406123521,
+      "static_ordered_mean": 0.5103515625,
+      "static_ordered_std": 0.02464809701626958,
+      "permuted_mean": 0.520703125,
+      "permuted_std": 0.0064304990754509095,
+      "grad_vs_static": {
+        "mean_diff": 0.0037109375,
+        "std_diff": 0.03534778553718482,
+        "t_pvalue": 0.843954422021848,
+        "wilcoxon_pvalue": 1.0
+      },
+      "grad_vs_permuted": {
+        "mean_diff": -0.006640625,
+        "std_diff": 0.0215853451217125,
+        "t_pvalue": 0.5716449705956871,
+        "wilcoxon_pvalue": 0.8125
+      }
+    },
+    {
+      "task": "symbolic",
+      "family": "fractal_ip",
+      "granularity": "element",
+      "rank": 8,
+      "f": 18.0,
+      "grad_ordered_mean": 0.5056640625,
+      "grad_ordered_std": 0.011773958494610574,
+      "static_ordered_mean": 0.513671875,
+      "static_ordered_std": 0.007385808750464468,
+      "permuted_mean": 0.508203125,
+      "permuted_std": 0.007452650011069887,
+      "grad_vs_static": {
+        "mean_diff": -0.0080078125,
+        "std_diff": 0.009456030028836097,
+        "t_pvalue": 0.16557415637163295,
+        "wilcoxon_pvalue": 0.1875
+      },
+      "grad_vs_permuted": {
+        "mean_diff": -0.0025390625,
+        "std_diff": 0.012237851717047298,
+        "t_pvalue": 0.6994672798914916,
+        "wilcoxon_pvalue": 1.0
+      }
+    },
+    {
+      "task": "symbolic",
+      "family": "fisher_ip",
+      "granularity": "element",
+      "rank": 8,
+      "f": 4.2,
+      "grad_ordered_mean": 0.32421875,
+      "grad_ordered_std": 0.015166616139310293,
+      "static_ordered_mean": 0.439453125,
+      "static_ordered_std": 0.023984502239076173,
+      "fisher_topk_mean": 0.3689453125,
+      "fisher_topk_std": 0.036015963935498455,
+      "grad_vs_static": {
+        "mean_diff": -0.115234375,
+        "std_diff": 0.02906811731667425,
+        "t_pvalue": 0.0013698133751787374,
+        "wilcoxon_pvalue": 0.0625
+      },
+      "grad_vs_topk": {
+        "mean_diff": -0.0447265625,
+        "std_diff": 0.039327227964541314,
+        "t_pvalue": 0.08529470546554106,
+        "wilcoxon_pvalue": 0.125
+      }
+    },
+    {
+      "task": "symbolic",
+      "family": "fractal_ip",
+      "granularity": "block16",
+      "rank": 8,
+      "f": 1.0,
+      "grad_ordered_mean": 0.4814453125,
+      "grad_ordered_std": 0.023784860825579526,
+      "static_ordered_mean": 0.4923828125,
+      "static_ordered_std": 0.013180338139689834,
+      "permuted_mean": 0.4845703125,
+      "permuted_std": 0.03596826977579075,
+      "grad_vs_static": {
+        "mean_diff": -0.0109375,
+        "std_diff": 0.0220746331500874,
+        "t_pvalue": 0.37780116817543913,
+        "wilcoxon_pvalue": 0.625
+      },
+      "grad_vs_permuted": {
+        "mean_diff": -0.003125,
+        "std_diff": 0.026038899592574712,
+        "t_pvalue": 0.822109380687386,
+        "wilcoxon_pvalue": 0.8125
+      }
+    },
+    {
+      "task": "symbolic",
+      "family": "fractal_ip",
+      "granularity": "block16",
+      "rank": 8,
+      "f": 4.2,
+      "grad_ordered_mean": 0.45234375,
+      "grad_ordered_std": 0.0321014379636791,
+      "static_ordered_mean": 0.4962890625,
+      "static_ordered_std": 0.007266045014741513,
+      "permuted_mean": 0.4966796875,
+      "permuted_std": 0.016853556253753614,
+      "grad_vs_static": {
+        "mean_diff": -0.0439453125,
+        "std_diff": 0.03389108063605655,
+        "t_pvalue": 0.06047159027762442,
+        "wilcoxon_pvalue": 0.0625
+      },
+      "grad_vs_permuted": {
+        "mean_diff": -0.0443359375,
+        "std_diff": 0.037215104316094726,
+        "t_pvalue": 0.07576769218078623,
+        "wilcoxon_pvalue": 0.0625
+      }
+    },
+    {
+      "task": "symbolic",
+      "family": "fractal_ip",
+      "granularity": "block16",
+      "rank": 8,
+      "f": 18.0,
+      "grad_ordered_mean": 0.4326171875,
+      "grad_ordered_std": 0.03311684562072885,
+      "static_ordered_mean": 0.4916015625,
+      "static_ordered_std": 0.016830906658445725,
+      "permuted_mean": 0.4904296875,
+      "permuted_std": 0.011055446639128833,
+      "grad_vs_static": {
+        "mean_diff": -0.058984375,
+        "std_diff": 0.047363180573346604,
+        "t_pvalue": 0.06743194524809532,
+        "wilcoxon_pvalue": 0.0625
+      },
+      "grad_vs_permuted": {
+        "mean_diff": -0.0578125,
+        "std_diff": 0.03959789342960683,
+        "t_pvalue": 0.04324439287549771,
+        "wilcoxon_pvalue": 0.0625
+      }
+    },
+    {
+      "task": "symbolic",
+      "family": "fisher_ip",
+      "granularity": "block16",
+      "rank": 8,
+      "f": 4.2,
+      "grad_ordered_mean": 0.3384765625,
+      "grad_ordered_std": 0.014173283247286513,
+      "static_ordered_mean": 0.35625,
+      "static_ordered_std": 0.021805133963988848,
+      "fisher_topk_mean": 0.3998046875,
+      "fisher_topk_std": 0.027327003800613595,
+      "grad_vs_static": {
+        "mean_diff": -0.0177734375,
+        "std_diff": 0.034251598460076464,
+        "t_pvalue": 0.3579707621851017,
+        "wilcoxon_pvalue": 0.4375
+      },
+      "grad_vs_topk": {
+        "mean_diff": -0.061328125,
+        "std_diff": 0.03647379229548337,
+        "t_pvalue": 0.02822987633353849,
+        "wilcoxon_pvalue": 0.0625
+      }
+    },
+    {
+      "task": "walker",
+      "family": "fractal_ip",
+      "granularity": "element",
+      "rank": 8,
+      "f": 1.0,
+      "grad_ordered_mean": 3031.886101249238,
+      "grad_ordered_std": 144.9516411795213,
+      "static_ordered_mean": 3063.384279776236,
+      "static_ordered_std": 77.14860728184814,
+      "permuted_mean": 3103.041869579669,
+      "permuted_std": 94.27161641975339,
+      "grad_vs_static": {
+        "mean_diff": -31.49817852699771,
+        "std_diff": 186.8049883524101,
+        "t_pvalue": 0.752895856087867,
+        "wilcoxon_pvalue": 0.8125
+      },
+      "grad_vs_permuted": {
+        "mean_diff": -71.15576833043069,
+        "std_diff": 209.80465269737843,
+        "t_pvalue": 0.534791622078169,
+        "wilcoxon_pvalue": 0.625
+      }
+    },
+    {
+      "task": "walker",
+      "family": "fractal_ip",
+      "granularity": "element",
+      "rank": 8,
+      "f": 4.2,
+      "grad_ordered_mean": 3061.6891874993407,
+      "grad_ordered_std": 170.58655203208815,
+      "static_ordered_mean": 3180.630326597926,
+      "static_ordered_std": 47.55397770027349,
+      "permuted_mean": 3004.0240981160778,
+      "permuted_std": 186.29714803697274,
+      "grad_vs_static": {
+        "mean_diff": -118.94113909858515,
+        "std_diff": 194.62064964807786,
+        "t_pvalue": 0.2886967964486735,
+        "wilcoxon_pvalue": 0.4375
+      },
+      "grad_vs_permuted": {
+        "mean_diff": 57.66508938326233,
+        "std_diff": 242.11234808350994,
+        "t_pvalue": 0.6586780777311535,
+        "wilcoxon_pvalue": 0.4375
+      }
+    },
+    {
+      "task": "walker",
+      "family": "fractal_ip",
+      "granularity": "element",
+      "rank": 8,
+      "f": 18.0,
+      "grad_ordered_mean": 3100.9802770175534,
+      "grad_ordered_std": 81.12760930584302,
+      "static_ordered_mean": 3196.2674327072627,
+      "static_ordered_std": 49.81185995587536,
+      "permuted_mean": 3154.049810970514,
+      "permuted_std": 100.82507104232721,
+      "grad_vs_static": {
+        "mean_diff": -95.28715568970946,
+        "std_diff": 63.83366001564278,
+        "t_pvalue": 0.04051856485644701,
+        "wilcoxon_pvalue": 0.0625
+      },
+      "grad_vs_permuted": {
+        "mean_diff": -53.06953395296023,
+        "std_diff": 133.8971727126942,
+        "t_pvalue": 0.4723215713104934,
+        "wilcoxon_pvalue": 0.4375
+      }
+    },
+    {
+      "task": "walker",
+      "family": "fisher_ip",
+      "granularity": "element",
+      "rank": 8,
+      "f": 4.2,
+      "grad_ordered_mean": 3079.9629034968143,
+      "grad_ordered_std": 114.1304047466664,
+      "static_ordered_mean": 3091.810268567189,
+      "static_ordered_std": 72.6893137629768,
+      "fisher_topk_mean": 3164.626583287217,
+      "fisher_topk_std": 61.09141537221576,
+      "grad_vs_static": {
+        "mean_diff": -11.847365070374599,
+        "std_diff": 171.22517975926635,
+        "t_pvalue": 0.896624414593275,
+        "wilcoxon_pvalue": 1.0
+      },
+      "grad_vs_topk": {
+        "mean_diff": -84.66367979040288,
+        "std_diff": 146.63596415518265,
+        "t_pvalue": 0.3124832250799289,
+        "wilcoxon_pvalue": 0.4375
+      }
+    },
+    {
+      "task": "walker",
+      "family": "fractal_ip",
+      "granularity": "block16",
+      "rank": 8,
+      "f": 1.0,
+      "grad_ordered_mean": 3248.9838209022805,
+      "grad_ordered_std": 68.76592059580238,
+      "static_ordered_mean": 3180.320198705841,
+      "static_ordered_std": 82.52283856269227,
+      "permuted_mean": 3187.1330568951357,
+      "permuted_std": 78.08038568634184,
+      "grad_vs_static": {
+        "mean_diff": 68.66362219643915,
+        "std_diff": 110.62012390527167,
+        "t_pvalue": 0.28227142439606756,
+        "wilcoxon_pvalue": 0.3125
+      },
+      "grad_vs_permuted": {
+        "mean_diff": 61.85076400714534,
+        "std_diff": 90.87494808706518,
+        "t_pvalue": 0.24507821308802158,
+        "wilcoxon_pvalue": 0.4375
+      }
+    },
+    {
+      "task": "walker",
+      "family": "fractal_ip",
+      "granularity": "block16",
+      "rank": 8,
+      "f": 4.2,
+      "grad_ordered_mean": 3052.0820022347216,
+      "grad_ordered_std": 142.38408844345452,
+      "static_ordered_mean": 3078.3562751265763,
+      "static_ordered_std": 121.95940597156935,
+      "permuted_mean": 3155.418529109992,
+      "permuted_std": 85.80602975904476,
+      "grad_vs_static": {
+        "mean_diff": -26.274272891854615,
+        "std_diff": 169.89512224640052,
+        "t_pvalue": 0.7725352431923048,
+        "wilcoxon_pvalue": 0.625
+      },
+      "grad_vs_permuted": {
+        "mean_diff": -103.33652687527028,
+        "std_diff": 224.43060415318848,
+        "t_pvalue": 0.40922712650679566,
+        "wilcoxon_pvalue": 0.625
+      }
+    },
+    {
+      "task": "walker",
+      "family": "fractal_ip",
+      "granularity": "block16",
+      "rank": 8,
+      "f": 18.0,
+      "grad_ordered_mean": 3177.3803274715456,
+      "grad_ordered_std": 50.926431857991695,
+      "static_ordered_mean": 3119.558137278565,
+      "static_ordered_std": 79.45994070564265,
+      "permuted_mean": 3097.395808309465,
+      "permuted_std": 75.6887424737789,
+      "grad_vs_static": {
+        "mean_diff": 57.82219019298054,
+        "std_diff": 125.915545337342,
+        "t_pvalue": 0.4103643005393815,
+        "wilcoxon_pvalue": 0.8125
+      },
+      "grad_vs_permuted": {
+        "mean_diff": 79.98451916208069,
+        "std_diff": 105.63438859144931,
+        "t_pvalue": 0.20449989823242148,
+        "wilcoxon_pvalue": 0.1875
+      }
+    },
+    {
+      "task": "walker",
+      "family": "fisher_ip",
+      "granularity": "block16",
+      "rank": 8,
+      "f": 4.2,
+      "grad_ordered_mean": 2900.611639788641,
+      "grad_ordered_std": 232.49197512733974,
+      "static_ordered_mean": 3056.2567317239527,
+      "static_ordered_std": 193.54128135033122,
+      "fisher_topk_mean": 3176.391756176237,
+      "fisher_topk_std": 122.33582114447375,
+      "grad_vs_static": {
+        "mean_diff": -155.6450919353123,
+        "std_diff": 125.07119203769261,
+        "t_pvalue": 0.06756364450960184,
+        "wilcoxon_pvalue": 0.0625
+      },
+      "grad_vs_topk": {
+        "mean_diff": -275.78011638759625,
+        "std_diff": 274.09825186686885,
+        "t_pvalue": 0.1145018889425628,
+        "wilcoxon_pvalue": 0.1875
+      }
+    },
+    {
+      "task": "eurosat",
+      "family": "fractal_ip",
+      "granularity": "element",
+      "rank": 8,
+      "f": 1.0,
+      "grad_ordered_mean": 0.8987999999999999,
+      "grad_ordered_std": 0.00893084542470645,
+      "static_ordered_mean": 0.9038,
+      "static_ordered_std": 0.008588364221433564,
+      "permuted_mean": 0.8966,
+      "permuted_std": 0.008236504112789608,
+      "grad_vs_static": {
+        "mean_diff": -0.0050000000000000044,
+        "std_diff": 0.004335896677735763,
+        "t_pvalue": 0.08236394139655905,
+        "wilcoxon_pvalue": 0.125
+      },
+      "grad_vs_permuted": {
+        "mean_diff": 0.002200000000000002,
+        "std_diff": 0.004534313619501858,
+        "t_pvalue": 0.3868073344267297,
+        "wilcoxon_pvalue": 0.5
+      }
+    },
+    {
+      "task": "eurosat",
+      "family": "fractal_ip",
+      "granularity": "element",
+      "rank": 8,
+      "f": 4.2,
+      "grad_ordered_mean": 0.9022,
+      "grad_ordered_std": 0.007249827584156749,
+      "static_ordered_mean": 0.898,
+      "static_ordered_std": 0.0068702256149270734,
+      "permuted_mean": 0.8972000000000001,
+      "permuted_std": 0.008400000000000006,
+      "grad_vs_static": {
+        "mean_diff": 0.004200000000000004,
+        "std_diff": 0.002039607805437116,
+        "t_pvalue": 0.014631051442021618,
+        "wilcoxon_pvalue": 0.0625
+      },
+      "grad_vs_permuted": {
+        "mean_diff": 0.0050000000000000044,
+        "std_diff": 0.0017888543819998333,
+        "t_pvalue": 0.005023998261952972,
+        "wilcoxon_pvalue": 0.0625
+      }
+    },
+    {
+      "task": "eurosat",
+      "family": "fractal_ip",
+      "granularity": "element",
+      "rank": 8,
+      "f": 18.0,
+      "grad_ordered_mean": 0.8972000000000001,
+      "grad_ordered_std": 0.008447484832777158,
+      "static_ordered_mean": 0.8952,
+      "static_ordered_std": 0.00813387976306511,
+      "permuted_mean": 0.8968,
+      "permuted_std": 0.007304792947099876,
+      "grad_vs_static": {
+        "mean_diff": 0.0020000000000000018,
+        "std_diff": 0.005932958789676535,
+        "t_pvalue": 0.5371404478061659,
+        "wilcoxon_pvalue": 0.625
+      },
+      "grad_vs_permuted": {
+        "mean_diff": 0.00040000000000000034,
+        "std_diff": 0.0034409301068170535,
+        "t_pvalue": 0.8275647196020318,
+        "wilcoxon_pvalue": 1.0
+      }
+    },
+    {
+      "task": "eurosat",
+      "family": "fisher_ip",
+      "granularity": "element",
+      "rank": 8,
+      "f": 4.2,
+      "grad_ordered_mean": 0.905,
+      "grad_ordered_std": 0.009899494936611674,
+      "static_ordered_mean": 0.9126,
+      "static_ordered_std": 0.006406246951218792,
+      "fisher_topk_mean": 0.9018,
+      "fisher_topk_std": 0.009217374897442338,
+      "grad_vs_static": {
+        "mean_diff": -0.007600000000000007,
+        "std_diff": 0.009350935782048776,
+        "t_pvalue": 0.17938093091508306,
+        "wilcoxon_pvalue": 0.25
+      },
+      "grad_vs_topk": {
+        "mean_diff": 0.0032000000000000028,
+        "std_diff": 0.005075431016179813,
+        "t_pvalue": 0.27585185185185174,
+        "wilcoxon_pvalue": 0.3125
+      }
+    },
+    {
+      "task": "eurosat",
+      "family": "fractal_ip",
+      "granularity": "block16",
+      "rank": 8,
+      "f": 1.0,
+      "grad_ordered_mean": 0.906,
+      "grad_ordered_std": 0.005019960159204457,
+      "static_ordered_mean": 0.9042,
+      "static_ordered_std": 0.008207313811473283,
+      "permuted_mean": 0.9092,
+      "permuted_std": 0.008953211714239765,
+      "grad_vs_static": {
+        "mean_diff": 0.0018000000000000017,
+        "std_diff": 0.012416118556135015,
+        "t_pvalue": 0.78626717871883,
+        "wilcoxon_pvalue": 0.875
+      },
+      "grad_vs_permuted": {
+        "mean_diff": -0.0032000000000000028,
+        "std_diff": 0.008795453370918416,
+        "t_pvalue": 0.5071345304511915,
+        "wilcoxon_pvalue": 0.875
+      }
+    },
+    {
+      "task": "eurosat",
+      "family": "fractal_ip",
+      "granularity": "block16",
+      "rank": 8,
+      "f": 4.2,
+      "grad_ordered_mean": 0.9103999999999999,
+      "grad_ordered_std": 0.00902441133814279,
+      "static_ordered_mean": 0.9092,
+      "static_ordered_std": 0.008084553172563102,
+      "permuted_mean": 0.9090000000000001,
+      "permuted_std": 0.014518953130305242,
+      "grad_vs_static": {
+        "mean_diff": 0.001200000000000001,
+        "std_diff": 0.010166612021711078,
+        "t_pvalue": 0.8249757765196315,
+        "wilcoxon_pvalue": 0.625
+      },
+      "grad_vs_permuted": {
+        "mean_diff": 0.0014000000000000013,
+        "std_diff": 0.011288932633336078,
+        "t_pvalue": 0.8163233821199176,
+        "wilcoxon_pvalue": 0.875
+      }
+    },
+    {
+      "task": "eurosat",
+      "family": "fractal_ip",
+      "granularity": "block16",
+      "rank": 8,
+      "f": 18.0,
+      "grad_ordered_mean": 0.907,
+      "grad_ordered_std": 0.004289522117905447,
+      "static_ordered_mean": 0.9128000000000001,
+      "static_ordered_std": 0.007110555533852476,
+      "permuted_mean": 0.9054,
+      "permuted_std": 0.00755248303539969,
+      "grad_vs_static": {
+        "mean_diff": -0.005800000000000005,
+        "std_diff": 0.007413501197140262,
+        "t_pvalue": 0.19270026455788197,
+        "wilcoxon_pvalue": 0.1875
+      },
+      "grad_vs_permuted": {
+        "mean_diff": 0.0016000000000000014,
+        "std_diff": 0.006829348431585555,
+        "t_pvalue": 0.663774905804026,
+        "wilcoxon_pvalue": 0.8125
+      }
+    },
+    {
+      "task": "eurosat",
+      "family": "fisher_ip",
+      "granularity": "block16",
+      "rank": 8,
+      "f": 4.2,
+      "grad_ordered_mean": 0.9046000000000001,
+      "grad_ordered_std": 0.008452218643646184,
+      "static_ordered_mean": 0.905,
+      "static_ordered_std": 0.007874007874011818,
+      "fisher_topk_mean": 0.9006000000000001,
+      "fisher_topk_std": 0.011306635220082066,
+      "grad_vs_static": {
+        "mean_diff": -0.00040000000000000034,
+        "std_diff": 0.00546260011349907,
+        "t_pvalue": 0.8906502342971909,
+        "wilcoxon_pvalue": 1.0
+      },
+      "grad_vs_topk": {
+        "mean_diff": 0.0040000000000000036,
+        "std_diff": 0.016062378404209026,
+        "t_pvalue": 0.6445821845079398,
+        "wilcoxon_pvalue": 1.0
+      }
+    },
+    {
+      "task": "dtd",
+      "family": "fractal_ip",
+      "granularity": "element",
+      "rank": 8,
+      "f": 1.0,
+      "grad_ordered_mean": 0.6485106382978724,
+      "grad_ordered_std": 0.004642005155164145,
+      "static_ordered_mean": 0.6447872340425532,
+      "static_ordered_std": 0.0038562912681685065,
+      "permuted_mean": 0.6473404255319148,
+      "permuted_std": 0.00662655808612656,
+      "grad_vs_static": {
+        "mean_diff": 0.0037234042553191183,
+        "std_diff": 0.004588055032520835,
+        "t_pvalue": 0.1798923908302059,
+        "wilcoxon_pvalue": 0.1875
+      },
+      "grad_vs_permuted": {
+        "mean_diff": 0.0011702127659574569,
+        "std_diff": 0.0051614933917906915,
+        "t_pvalue": 0.6737423909931829,
+        "wilcoxon_pvalue": 0.625
+      }
+    },
+    {
+      "task": "dtd",
+      "family": "fractal_ip",
+      "granularity": "element",
+      "rank": 8,
+      "f": 4.2,
+      "grad_ordered_mean": 0.6492553191489362,
+      "grad_ordered_std": 0.008140904880727245,
+      "static_ordered_mean": 0.648936170212766,
+      "static_ordered_std": 0.00776668606316765,
+      "permuted_mean": 0.6490425531914894,
+      "permuted_std": 0.005946037707439225,
+      "grad_vs_static": {
+        "mean_diff": 0.00031914893617019936,
+        "std_diff": 0.0025752592418958205,
+        "t_pvalue": 0.8164481475341058,
+        "wilcoxon_pvalue": 1.0
+      },
+      "grad_vs_permuted": {
+        "mean_diff": 0.00021276595744681436,
+        "std_diff": 0.006841674549282361,
+        "t_pvalue": 0.9533897757684701,
+        "wilcoxon_pvalue": 1.0
+      }
+    },
+    {
+      "task": "dtd",
+      "family": "fractal_ip",
+      "granularity": "element",
+      "rank": 8,
+      "f": 18.0,
+      "grad_ordered_mean": 0.643936170212766,
+      "grad_ordered_std": 0.003931855023952391,
+      "static_ordered_mean": 0.6486170212765957,
+      "static_ordered_std": 0.006405986900989175,
+      "permuted_mean": 0.6490425531914894,
+      "permuted_std": 0.00589826224494853,
+      "grad_vs_static": {
+        "mean_diff": -0.004680851063829805,
+        "std_diff": 0.004925888043740518,
+        "t_pvalue": 0.13016218077505784,
+        "wilcoxon_pvalue": 0.125
+      },
+      "grad_vs_permuted": {
+        "mean_diff": -0.0051063829787234335,
+        "std_diff": 0.004973902011728019,
+        "t_pvalue": 0.10928379476129751,
+        "wilcoxon_pvalue": 0.3125
+      }
+    },
+    {
+      "task": "dtd",
+      "family": "fisher_ip",
+      "granularity": "element",
+      "rank": 8,
+      "f": 4.2,
+      "grad_ordered_mean": 0.604468085106383,
+      "grad_ordered_std": 0.00868569952210644,
+      "static_ordered_mean": 0.595,
+      "static_ordered_std": 0.006665723488434267,
+      "fisher_topk_mean": 0.55,
+      "fisher_topk_std": 0.008596639936526351,
+      "grad_vs_static": {
+        "mean_diff": 0.009468085106383018,
+        "std_diff": 0.0050056554706462125,
+        "t_pvalue": 0.019386296283995713,
+        "wilcoxon_pvalue": 0.0625
+      },
+      "grad_vs_topk": {
+        "mean_diff": 0.05446808510638297,
+        "std_diff": 0.010646805109103631,
+        "t_pvalue": 0.0005142546120497229,
+        "wilcoxon_pvalue": 0.0625
+      }
+    },
+    {
+      "task": "dtd",
+      "family": "fractal_ip",
+      "granularity": "block16",
+      "rank": 8,
+      "f": 1.0,
+      "grad_ordered_mean": 0.6462765957446808,
+      "grad_ordered_std": 0.004550904177916454,
+      "static_ordered_mean": 0.6470212765957446,
+      "static_ordered_std": 0.007101412454586647,
+      "permuted_mean": 0.6453191489361703,
+      "permuted_std": 0.00797091816805498,
+      "grad_vs_static": {
+        "mean_diff": -0.0007446808510638503,
+        "std_diff": 0.008942500290922306,
+        "t_pvalue": 0.875805110373732,
+        "wilcoxon_pvalue": 0.8125
+      },
+      "grad_vs_permuted": {
+        "mean_diff": 0.000957446808510598,
+        "std_diff": 0.007755019986641519,
+        "t_pvalue": 0.8171229943624194,
+        "wilcoxon_pvalue": 1.0
+      }
+    },
+    {
+      "task": "dtd",
+      "family": "fractal_ip",
+      "granularity": "block16",
+      "rank": 8,
+      "f": 4.2,
+      "grad_ordered_mean": 0.6519148936170213,
+      "grad_ordered_std": 0.009061931676190162,
+      "static_ordered_mean": 0.646063829787234,
+      "static_ordered_std": 0.008007748624067586,
+      "permuted_mean": 0.6497872340425531,
+      "permuted_std": 0.007061458202245126,
+      "grad_vs_static": {
+        "mean_diff": 0.00585106382978724,
+        "std_diff": 0.007722847409736859,
+        "t_pvalue": 0.20428367917829346,
+        "wilcoxon_pvalue": 0.3125
+      },
+      "grad_vs_permuted": {
+        "mean_diff": 0.0021276595744680995,
+        "std_diff": 0.007582353055832118,
+        "t_pvalue": 0.6046028576454762,
+        "wilcoxon_pvalue": 1.0
+      }
+    },
+    {
+      "task": "dtd",
+      "family": "fractal_ip",
+      "granularity": "block16",
+      "rank": 8,
+      "f": 18.0,
+      "grad_ordered_mean": 0.6470212765957447,
+      "grad_ordered_std": 0.005957446808510653,
+      "static_ordered_mean": 0.6462765957446808,
+      "static_ordered_std": 0.007469570077251876,
+      "permuted_mean": 0.6461702127659574,
+      "permuted_std": 0.002882173868966804,
+      "grad_vs_static": {
+        "mean_diff": 0.0007446808510638503,
+        "std_diff": 0.006980863709158673,
+        "t_pvalue": 0.84148756215504,
+        "wilcoxon_pvalue": 1.0
+      },
+      "grad_vs_permuted": {
+        "mean_diff": 0.0008510638297872131,
+        "std_diff": 0.004905166758893007,
+        "t_pvalue": 0.7460735868795966,
+        "wilcoxon_pvalue": 0.8125
+      }
+    },
+    {
+      "task": "dtd",
+      "family": "fisher_ip",
+      "granularity": "block16",
+      "rank": 8,
+      "f": 4.2,
+      "grad_ordered_mean": 0.625,
+      "grad_ordered_std": 0.0049898039998121785,
+      "static_ordered_mean": 0.6310638297872341,
+      "static_ordered_std": 0.00638829565787337,
+      "fisher_topk_mean": 0.6153191489361702,
+      "fisher_topk_std": 0.011489361702127629,
+      "grad_vs_static": {
+        "mean_diff": -0.006063829787234032,
+        "std_diff": 0.010185024378639539,
+        "t_pvalue": 0.2995895859900479,
+        "wilcoxon_pvalue": 0.3125
+      },
+      "grad_vs_topk": {
+        "mean_diff": 0.009680851063829788,
+        "std_diff": 0.013199208448494811,
+        "t_pvalue": 0.2163022188934806,
+        "wilcoxon_pvalue": 0.3125
+      }
+    }
+  ]
+}

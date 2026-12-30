@@ -1,0 +1,750 @@
+{
+  "selected": {
+    "symbolic": {
+      "lora:element": {
+        "best_lr": 0.01,
+        "best_val_metric": 0.189453125,
+        "grid_means": {
+          "3e-04": 0.041015625,
+          "1e-03": 0.0546875,
+          "3e-03": 0.13671875,
+          "1e-02": 0.189453125
+        }
+      },
+      "sparse:element": {
+        "best_lr": 0.01,
+        "best_val_metric": 0.509765625,
+        "grid_means": {
+          "3e-04": 0.072265625,
+          "1e-03": 0.0703125,
+          "3e-03": 0.287109375,
+          "1e-02": 0.509765625
+        }
+      },
+      "sparse:block16": {
+        "best_lr": 0.01,
+        "best_val_metric": 0.498046875,
+        "grid_means": {
+          "3e-04": 0.0625,
+          "1e-03": 0.060546875,
+          "3e-03": 0.30859375,
+          "1e-02": 0.498046875
+        }
+      },
+      "full_ft:element": {
+        "best_lr": 0.0003,
+        "best_val_metric": 0.5390625,
+        "grid_means": {
+          "3e-05": 0.076171875,
+          "1e-04": 0.408203125,
+          "3e-04": 0.5390625,
+          "1e-03": 0.513671875
+        }
+      }
+    },
+    "walker": {
+      "lora:element": {
+        "best_lr": 0.003,
+        "best_val_metric": 2950.470539539794,
+        "grid_means": {
+          "3e-04": 2920.7033540826833,
+          "1e-03": 2841.040370147577,
+          "3e-03": 2950.470539539794,
+          "1e-02": 2899.9526475410803
+        }
+      },
+      "sparse:element": {
+        "best_lr": 0.01,
+        "best_val_metric": 3043.435768197402,
+        "grid_means": {
+          "3e-04": 2081.4730124811795,
+          "1e-03": 3004.198127638557,
+          "3e-03": 2983.815408658078,
+          "1e-02": 3043.435768197402
+        }
+      },
+      "sparse:block16": {
+        "best_lr": 0.01,
+        "best_val_metric": 3153.470149860861,
+        "grid_means": {
+          "3e-04": 2714.1011067216505,
+          "1e-03": 3036.8855427875164,
+          "3e-03": 3071.438052752381,
+          "1e-02": 3153.470149860861
+        }
+      },
+      "full_ft:element": {
+        "best_lr": 0.0001,
+        "best_val_metric": 3197.054504069927,
+        "grid_means": {
+          "3e-05": 3119.3994966133923,
+          "1e-04": 3197.054504069927,
+          "3e-04": 3166.530940477084,
+          "1e-03": 3088.4311596569223
+        }
+      }
+    },
+    "eurosat": {
+      "lora:element": {
+        "best_lr": 0.003,
+        "best_val_metric": 0.92,
+        "grid_means": {
+          "3e-04": 0.87,
+          "1e-03": 0.9,
+          "3e-03": 0.92,
+          "1e-02": 0.6399999999999999
+        }
+      },
+      "sparse:element": {
+        "best_lr": 0.001,
+        "best_val_metric": 0.9,
+        "grid_means": {
+          "3e-04": 0.87,
+          "1e-03": 0.9,
+          "3e-03": 0.9,
+          "1e-02": 0.85
+        }
+      },
+      "sparse:block16": {
+        "best_lr": 0.003,
+        "best_val_metric": 0.905,
+        "grid_means": {
+          "3e-04": 0.87,
+          "1e-03": 0.885,
+          "3e-03": 0.905,
+          "1e-02": 0.855
+        }
+      },
+      "full_ft:element": {
+        "best_lr": 0.0001,
+        "best_val_metric": 0.885,
+        "grid_means": {
+          "3e-05": 0.875,
+          "1e-04": 0.885,
+          "3e-04": 0.865,
+          "1e-03": 0.63
+        }
+      }
+    },
+    "dtd": {
+      "lora:element": {
+        "best_lr": 0.001,
+        "best_val_metric": 0.6542553191489362,
+        "grid_means": {
+          "3e-04": 0.6117021276595744,
+          "1e-03": 0.6542553191489362,
+          "3e-03": 0.648936170212766,
+          "1e-02": 0.4521276595744681
+        }
+      },
+      "sparse:element": {
+        "best_lr": 0.003,
+        "best_val_metric": 0.625,
+        "grid_means": {
+          "3e-04": 0.5771276595744681,
+          "1e-03": 0.6170212765957447,
+          "3e-03": 0.625,
+          "1e-02": 0.4707446808510638
+        }
+      },
+      "sparse:block16": {
+        "best_lr": 0.003,
+        "best_val_metric": 0.6303191489361702,
+        "grid_means": {
+          "3e-04": 0.574468085106383,
+          "1e-03": 0.6170212765957447,
+          "3e-03": 0.6303191489361702,
+          "1e-02": 0.49468085106382975
+        }
+      },
+      "full_ft:element": {
+        "best_lr": 0.0001,
+        "best_val_metric": 0.5904255319148937,
+        "grid_means": {
+          "3e-05": 0.5212765957446808,
+          "1e-04": 0.5904255319148937,
+          "3e-04": 0.5452127659574468,
+          "1e-03": 0.18617021276595744
+        }
+      }
+    }
+  },
+  "grid_summary": [
+    {
+      "task": "symbolic",
+      "lr_family": "lora",
+      "granularity": "element",
+      "lr": 0.0003,
+      "mean_val_metric": 0.041015625,
+      "std_val_metric": 0.001953125,
+      "n": 2
+    },
+    {
+      "task": "symbolic",
+      "lr_family": "lora",
+      "granularity": "element",
+      "lr": 0.001,
+      "mean_val_metric": 0.0546875,
+      "std_val_metric": 0.00390625,
+      "n": 2
+    },
+    {
+      "task": "symbolic",
+      "lr_family": "lora",
+      "granularity": "element",
+      "lr": 0.003,
+      "mean_val_metric": 0.13671875,
+      "std_val_metric": 0.00390625,
+      "n": 2
+    },
+    {
+      "task": "symbolic",
+      "lr_family": "lora",
+      "granularity": "element",
+      "lr": 0.01,
+      "mean_val_metric": 0.189453125,
+      "std_val_metric": 0.130859375,
+      "n": 2
+    },
+    {
+      "task": "symbolic",
+      "lr_family": "sparse",
+      "granularity": "element",
+      "lr": 0.0003,
+      "mean_val_metric": 0.072265625,
+      "std_val_metric": 0.009765625,
+      "n": 2
+    },
+    {
+      "task": "symbolic",
+      "lr_family": "sparse",
+      "granularity": "element",
+      "lr": 0.001,
+      "mean_val_metric": 0.0703125,
+      "std_val_metric": 0.0,
+      "n": 2
+    },
+    {
+      "task": "symbolic",
+      "lr_family": "sparse",
+      "granularity": "element",
+      "lr": 0.003,
+      "mean_val_metric": 0.287109375,
+      "std_val_metric": 0.001953125,
+      "n": 2
+    },
+    {
+      "task": "symbolic",
+      "lr_family": "sparse",
+      "granularity": "element",
+      "lr": 0.01,
+      "mean_val_metric": 0.509765625,
+      "std_val_metric": 0.009765625,
+      "n": 2
+    },
+    {
+      "task": "symbolic",
+      "lr_family": "sparse",
+      "granularity": "block16",
+      "lr": 0.0003,
+      "mean_val_metric": 0.0625,
+      "std_val_metric": 0.0078125,
+      "n": 2
+    },
+    {
+      "task": "symbolic",
+      "lr_family": "sparse",
+      "granularity": "block16",
+      "lr": 0.001,
+      "mean_val_metric": 0.060546875,
+      "std_val_metric": 0.005859375,
+      "n": 2
+    },
+    {
+      "task": "symbolic",
+      "lr_family": "sparse",
+      "granularity": "block16",
+      "lr": 0.003,
+      "mean_val_metric": 0.30859375,
+      "std_val_metric": 0.01171875,
+      "n": 2
+    },
+    {
+      "task": "symbolic",
+      "lr_family": "sparse",
+      "granularity": "block16",
+      "lr": 0.01,
+      "mean_val_metric": 0.498046875,
+      "std_val_metric": 0.001953125,
+      "n": 2
+    },
+    {
+      "task": "symbolic",
+      "lr_family": "full_ft",
+      "granularity": "element",
+      "lr": 3e-05,
+      "mean_val_metric": 0.076171875,
+      "std_val_metric": 0.001953125,
+      "n": 2
+    },
+    {
+      "task": "symbolic",
+      "lr_family": "full_ft",
+      "granularity": "element",
+      "lr": 0.0001,
+      "mean_val_metric": 0.408203125,
+      "std_val_metric": 0.001953125,
+      "n": 2
+    },
+    {
+      "task": "symbolic",
+      "lr_family": "full_ft",
+      "granularity": "element",
+      "lr": 0.0003,
+      "mean_val_metric": 0.5390625,
+      "std_val_metric": 0.01171875,
+      "n": 2
+    },
+    {
+      "task": "symbolic",
+      "lr_family": "full_ft",
+      "granularity": "element",
+      "lr": 0.001,
+      "mean_val_metric": 0.513671875,
+      "std_val_metric": 0.001953125,
+      "n": 2
+    },
+    {
+      "task": "walker",
+      "lr_family": "lora",
+      "granularity": "element",
+      "lr": 0.0003,
+      "mean_val_metric": 2920.7033540826833,
+      "std_val_metric": 316.5591393610746,
+      "n": 2
+    },
+    {
+      "task": "walker",
+      "lr_family": "lora",
+      "granularity": "element",
+      "lr": 0.001,
+      "mean_val_metric": 2841.040370147577,
+      "std_val_metric": 316.8102665494216,
+      "n": 2
+    },
+    {
+      "task": "walker",
+      "lr_family": "lora",
+      "granularity": "element",
+      "lr": 0.003,
+      "mean_val_metric": 2950.470539539794,
+      "std_val_metric": 137.73945317641233,
+      "n": 2
+    },
+    {
+      "task": "walker",
+      "lr_family": "lora",
+      "granularity": "element",
+      "lr": 0.01,
+      "mean_val_metric": 2899.9526475410803,
+      "std_val_metric": 278.58439301969156,
+      "n": 2
+    },
+    {
+      "task": "walker",
+      "lr_family": "sparse",
+      "granularity": "element",
+      "lr": 0.0003,
+      "mean_val_metric": 2081.4730124811795,
+      "std_val_metric": 709.1566908009805,
+      "n": 2
+    },
+    {
+      "task": "walker",
+      "lr_family": "sparse",
+      "granularity": "element",
+      "lr": 0.001,
+      "mean_val_metric": 3004.198127638557,
+      "std_val_metric": 102.11284470987243,
+      "n": 2
+    },
+    {
+      "task": "walker",
+      "lr_family": "sparse",
+      "granularity": "element",
+      "lr": 0.003,
+      "mean_val_metric": 2983.815408658078,
+      "std_val_metric": 162.80041358014296,
+      "n": 2
+    },
+    {
+      "task": "walker",
+      "lr_family": "sparse",
+      "granularity": "element",
+      "lr": 0.01,
+      "mean_val_metric": 3043.435768197402,
+      "std_val_metric": 104.4449882297672,
+      "n": 2
+    },
+    {
+      "task": "walker",
+      "lr_family": "sparse",
+      "granularity": "block16",
+      "lr": 0.0003,
+      "mean_val_metric": 2714.1011067216505,
+      "std_val_metric": 115.44101576066373,
+      "n": 2
+    },
+    {
+      "task": "walker",
+      "lr_family": "sparse",
+      "granularity": "block16",
+      "lr": 0.001,
+      "mean_val_metric": 3036.8855427875164,
+      "std_val_metric": 197.46572799791602,
+      "n": 2
+    },
+    {
+      "task": "walker",
+      "lr_family": "sparse",
+      "granularity": "block16",
+      "lr": 0.003,
+      "mean_val_metric": 3071.438052752381,
+      "std_val_metric": 33.489303906499345,
+      "n": 2
+    },
+    {
+      "task": "walker",
+      "lr_family": "sparse",
+      "granularity": "block16",
+      "lr": 0.01,
+      "mean_val_metric": 3153.470149860861,
+      "std_val_metric": 44.12494507194765,
+      "n": 2
+    },
+    {
+      "task": "walker",
+      "lr_family": "full_ft",
+      "granularity": "element",
+      "lr": 3e-05,
+      "mean_val_metric": 3119.3994966133923,
+      "std_val_metric": 91.74052496364948,
+      "n": 2
+    },
+    {
+      "task": "walker",
+      "lr_family": "full_ft",
+      "granularity": "element",
+      "lr": 0.0001,
+      "mean_val_metric": 3197.054504069927,
+      "std_val_metric": 44.885102327535606,
+      "n": 2
+    },
+    {
+      "task": "walker",
+      "lr_family": "full_ft",
+      "granularity": "element",
+      "lr": 0.0003,
+      "mean_val_metric": 3166.530940477084,
+      "std_val_metric": 43.68860851015597,
+      "n": 2
+    },
+    {
+      "task": "walker",
+      "lr_family": "full_ft",
+      "granularity": "element",
+      "lr": 0.001,
+      "mean_val_metric": 3088.4311596569223,
+      "std_val_metric": 23.46673262454783,
+      "n": 2
+    },
+    {
+      "task": "eurosat",
+      "lr_family": "lora",
+      "granularity": "element",
+      "lr": 0.0003,
+      "mean_val_metric": 0.87,
+      "std_val_metric": 0.010000000000000009,
+      "n": 2
+    },
+    {
+      "task": "eurosat",
+      "lr_family": "lora",
+      "granularity": "element",
+      "lr": 0.001,
+      "mean_val_metric": 0.9,
+      "std_val_metric": 0.010000000000000009,
+      "n": 2
+    },
+    {
+      "task": "eurosat",
+      "lr_family": "lora",
+      "granularity": "element",
+      "lr": 0.003,
+      "mean_val_metric": 0.92,
+      "std_val_metric": 0.010000000000000009,
+      "n": 2
+    },
+    {
+      "task": "eurosat",
+      "lr_family": "lora",
+      "granularity": "element",
+      "lr": 0.01,
+      "mean_val_metric": 0.6399999999999999,
+      "std_val_metric": 0.06,
+      "n": 2
+    },
+    {
+      "task": "eurosat",
+      "lr_family": "sparse",
+      "granularity": "element",
+      "lr": 0.0003,
+      "mean_val_metric": 0.87,
+      "std_val_metric": 0.020000000000000018,
+      "n": 2
+    },
+    {
+      "task": "eurosat",
+      "lr_family": "sparse",
+      "granularity": "element",
+      "lr": 0.001,
+      "mean_val_metric": 0.9,
+      "std_val_metric": 0.0,
+      "n": 2
+    },
+    {
+      "task": "eurosat",
+      "lr_family": "sparse",
+      "granularity": "element",
+      "lr": 0.003,
+      "mean_val_metric": 0.9,
+      "std_val_metric": 0.030000000000000027,
+      "n": 2
+    },
+    {
+      "task": "eurosat",
+      "lr_family": "sparse",
+      "granularity": "element",
+      "lr": 0.01,
+      "mean_val_metric": 0.85,
+      "std_val_metric": 0.020000000000000018,
+      "n": 2
+    },
+    {
+      "task": "eurosat",
+      "lr_family": "sparse",
+      "granularity": "block16",
+      "lr": 0.0003,
+      "mean_val_metric": 0.87,
+      "std_val_metric": 0.020000000000000018,
+      "n": 2
+    },
+    {
+      "task": "eurosat",
+      "lr_family": "sparse",
+      "granularity": "block16",
+      "lr": 0.001,
+      "mean_val_metric": 0.885,
+      "std_val_metric": 0.0050000000000000044,
+      "n": 2
+    },
+    {
+      "task": "eurosat",
+      "lr_family": "sparse",
+      "granularity": "block16",
+      "lr": 0.003,
+      "mean_val_metric": 0.905,
+      "std_val_metric": 0.025000000000000022,
+      "n": 2
+    },
+    {
+      "task": "eurosat",
+      "lr_family": "sparse",
+      "granularity": "block16",
+      "lr": 0.01,
+      "mean_val_metric": 0.855,
+      "std_val_metric": 0.0050000000000000044,
+      "n": 2
+    },
+    {
+      "task": "eurosat",
+      "lr_family": "full_ft",
+      "granularity": "element",
+      "lr": 3e-05,
+      "mean_val_metric": 0.875,
+      "std_val_metric": 0.015000000000000013,
+      "n": 2
+    },
+    {
+      "task": "eurosat",
+      "lr_family": "full_ft",
+      "granularity": "element",
+      "lr": 0.0001,
+      "mean_val_metric": 0.885,
+      "std_val_metric": 0.015000000000000013,
+      "n": 2
+    },
+    {
+      "task": "eurosat",
+      "lr_family": "full_ft",
+      "granularity": "element",
+      "lr": 0.0003,
+      "mean_val_metric": 0.865,
+      "std_val_metric": 0.0050000000000000044,
+      "n": 2
+    },
+    {
+      "task": "eurosat",
+      "lr_family": "full_ft",
+      "granularity": "element",
+      "lr": 0.001,
+      "mean_val_metric": 0.63,
+      "std_val_metric": 0.030000000000000027,
+      "n": 2
+    },
+    {
+      "task": "dtd",
+      "lr_family": "lora",
+      "granularity": "element",
+      "lr": 0.0003,
+      "mean_val_metric": 0.6117021276595744,
+      "std_val_metric": 0.015957446808510634,
+      "n": 2
+    },
+    {
+      "task": "dtd",
+      "lr_family": "lora",
+      "granularity": "element",
+      "lr": 0.001,
+      "mean_val_metric": 0.6542553191489362,
+      "std_val_metric": 0.015957446808510634,
+      "n": 2
+    },
+    {
+      "task": "dtd",
+      "lr_family": "lora",
+      "granularity": "element",
+      "lr": 0.003,
+      "mean_val_metric": 0.648936170212766,
+      "std_val_metric": 0.010638297872340385,
+      "n": 2
+    },
+    {
+      "task": "dtd",
+      "lr_family": "lora",
+      "granularity": "element",
+      "lr": 0.01,
+      "mean_val_metric": 0.4521276595744681,
+      "std_val_metric": 0.0,
+      "n": 2
+    },
+    {
+      "task": "dtd",
+      "lr_family": "sparse",
+      "granularity": "element",
+      "lr": 0.0003,
+      "mean_val_metric": 0.5771276595744681,
+      "std_val_metric": 0.0026595744680850686,
+      "n": 2
+    },
+    {
+      "task": "dtd",
+      "lr_family": "sparse",
+      "granularity": "element",
+      "lr": 0.001,
+      "mean_val_metric": 0.6170212765957447,
+      "std_val_metric": 0.005319148936170248,
+      "n": 2
+    },
+    {
+      "task": "dtd",
+      "lr_family": "sparse",
+      "granularity": "element",
+      "lr": 0.003,
+      "mean_val_metric": 0.625,
+      "std_val_metric": 0.013297872340425565,
+      "n": 2
+    },
+    {
+      "task": "dtd",
+      "lr_family": "sparse",
+      "granularity": "element",
+      "lr": 0.01,
+      "mean_val_metric": 0.4707446808510638,
+      "std_val_metric": 0.007978723404255345,
+      "n": 2
+    },
+    {
+      "task": "dtd",
+      "lr_family": "sparse",
+      "granularity": "block16",
+      "lr": 0.0003,
+      "mean_val_metric": 0.574468085106383,
+      "std_val_metric": 0.010638297872340441,
+      "n": 2
+    },
+    {
+      "task": "dtd",
+      "lr_family": "sparse",
+      "granularity": "block16",
+      "lr": 0.001,
+      "mean_val_metric": 0.6170212765957447,
+      "std_val_metric": 0.015957446808510634,
+      "n": 2
+    },
+    {
+      "task": "dtd",
+      "lr_family": "sparse",
+      "granularity": "block16",
+      "lr": 0.003,
+      "mean_val_metric": 0.6303191489361702,
+      "std_val_metric": 0.007978723404255317,
+      "n": 2
+    },
+    {
+      "task": "dtd",
+      "lr_family": "sparse",
+      "granularity": "block16",
+      "lr": 0.01,
+      "mean_val_metric": 0.49468085106382975,
+      "std_val_metric": 0.03723404255319149,
+      "n": 2
+    },
+    {
+      "task": "dtd",
+      "lr_family": "full_ft",
+      "granularity": "element",
+      "lr": 3e-05,
+      "mean_val_metric": 0.5212765957446808,
+      "std_val_metric": 0.005319148936170193,
+      "n": 2
+    },
+    {
+      "task": "dtd",
+      "lr_family": "full_ft",
+      "granularity": "element",
+      "lr": 0.0001,
+      "mean_val_metric": 0.5904255319148937,
+      "std_val_metric": 0.015957446808510634,
+      "n": 2
+    },
+    {
+      "task": "dtd",
+      "lr_family": "full_ft",
+      "granularity": "element",
+      "lr": 0.0003,
+      "mean_val_metric": 0.5452127659574468,
+      "std_val_metric": 0.018617021276595758,
+      "n": 2
+    },
+    {
+      "task": "dtd",
+      "lr_family": "full_ft",
+      "granularity": "element",
+      "lr": 0.001,
+      "mean_val_metric": 0.18617021276595744,
+      "std_val_metric": 0.015957446808510634,
+      "n": 2
+    }
+  ]
+}

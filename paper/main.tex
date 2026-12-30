@@ -1,0 +1,546 @@
+\documentclass[10pt]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+\fi
+\usepackage[letterpaper,top=0.90in,bottom=0.90in,left=1.00in,right=1.00in,headheight=14pt,headsep=18pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{color}
+\definecolor{linknavy}{rgb}{0.07,0.24,0.56}
+\definecolor{rulegray}{rgb}{0.74,0.77,0.81}
+\definecolor{headgray}{rgb}{0.36,0.39,0.44}
+\usepackage[unicode=true,colorlinks=true,linkcolor=linknavy,citecolor=linknavy,urlcolor=linknavy]{hyperref}
+
+\hypersetup{
+  pdftitle={Spanning Inertial Invasion-Percolation Masks for Parameter-Efficient and Continual Neural Fine-Tuning},
+  pdfauthor={Öncü Kayalar}
+}
+\graphicspath{{figures/}{./}}
+\raggedbottom
+\brokenpenalty=10000
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.82}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\captionsetup{font=small,labelfont=bf,width=0.96\textwidth}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.8pt plus 1.4pt minus 0.8pt}
+\linespread{1.05}
+\emergencystretch=2.0em
+
+\makeatletter
+\def\ps@arxivpreprint{%
+  \let\@mkboth\@gobbletwo
+  \def\@oddhead{\vbox{\hbox to \textwidth{{\small\color{headgray}\textbf{Preprint} $\cdot$ December 2026\hfill Spanning Inertial Invasion-Percolation Masks for PEFT}}\vskip 3.5pt\textcolor{rulegray}{\hrule height 0.5pt}}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil{\small\thepage}\hfil}%
+  \let\@evenfoot\@oddfoot
+}
+\def\ps@arxivfirstpage{%
+  \let\@mkboth\@gobbletwo
+  \def\@oddhead{\vbox{\hbox to \textwidth{{\small\color{headgray}\textbf{Preprint} $\cdot$ December 2026\hfill}}\vskip 3.5pt\textcolor{rulegray}{\hrule height 0.5pt}}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil{\small\thepage}\hfil}%
+  \let\@evenfoot\@oddfoot
+}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-2.2ex \@plus -0.5ex \@minus -0.2ex}%
+  {0.8ex \@plus 0.2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-1.6ex \@plus -0.4ex \@minus -0.2ex}%
+  {0.45ex \@plus 0.2ex}%
+  {\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\pagestyle{arxivpreprint}
+
+\begin{document}
+\thispagestyle{arxivfirstpage}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\begin{center}
+  \rule{\textwidth}{2.4pt}\\[9pt]
+  {\LARGE\bfseries Spanning Inertial Invasion-Percolation Masks for\\[4pt]Parameter-Efficient and Continual Neural Fine-Tuning\par}
+  \vspace{7pt}
+  \rule{\textwidth}{0.8pt}\\[11pt]
+  {\large\bfseries Öncü Kayalar\NoHyper\footnotemark[1]\endNoHyper}\\[2pt]
+  {\small December 2026}
+\end{center}
+\NoHyper\footnotetext[1]{Patent pending (Dutch Priority Application No.\ 4003652, filed 24 December 2026).}\endNoHyper
+\renewcommand{\thefootnote}{\arabic{footnote}}
+\setcounter{footnote}{0}
+
+\vspace{2pt}
+\begin{center}{\normalsize\bfseries Abstract}\end{center}
+\vspace{-4pt}
+\begin{list}{}{\leftmargin=0.045\textwidth\rightmargin=0.045\textwidth\topsep=0pt\partopsep=0pt\parsep=4.5pt}
+\item\relax
+Adapting foundation models under tight parameter budgets forces a trade-off. Low-Rank Adaptation (\texttt{LoRA}) hits a low-rank bottleneck while perturbing every weight upon merging. Sensitivity-selected sparse masks (\emph{FISH Mask}) pack updates into high-norm row/column hubs, starving non-hub channels, while unshielded hybrids (\texttt{RoSA}) overwrite shared hubs and accelerate forgetting.
+
+Inspired by inertial pinned-interface depinning, \textbf{Fractal-PEFT} builds exact-budget sparse masks ($\Delta W = M(f) \odot U$) via a 2D invasion-percolation surrogate enforcing full short-axis coverage while tuning breakthrough geometry from sponges ($D_f^{\mathrm{int}} \approx 1.73$) to filaments ($1.08$; finite-budget $D_f^{\mathrm{mask}} \in [1.42, 1.56]$) at $17\times$--$51\times$ \texttt{LoRA}'s effective rank. For replay-free merging, porous-media obstacles deflect paths around solidified weights, with Coulomb repulsion, perimeter depinning, and fused Triton Block Sparse Row kernels (\texttt{BSR-16}, 2-tile-packed \texttt{BSR-8}).
+
+Across 2{,}458 stage and calibration runs, single-layer \texttt{BSR-16} cuts latency 21\%--32\% and workspace memory 40\%--43\% vs.\ \texttt{LoRA} (\texttt{BSR-8}: 19\%--26\% faster), though full 7B runs take 4\%--43\% longer wall-clock from Fisher and depinning passes. On synthetic 4-stage \texttt{Qwen2.5-1.5B}, \texttt{16$\times$16} adapters enable in-place 4-bit \texttt{NF4} merging (34.48\% hybrid, 32.81\% sparse vs.\ \texttt{LoRA} 0.00\%). On \texttt{Qwen2.5-7B}, \texttt{Depin-CFisher-IP (8$\times$8)} hits 73.23\% (+3.96 pp vs.\ val-NLL \texttt{LoRA}; +11.15 pp vs.\ matched \texttt{RoSA}; $n=3$, uncorrected $p \le 0.0363$), $-0.14$ pp backward transfer, and 0.00 pp loss on 200-item 5-shot \texttt{MMLU}. It lowers \texttt{WikiText-2} perplexity across five octaves ($r \in \{2,\dots,32\}$, $p \le 0.0135$), leading eight stages (+17.97 pp vs.\ \texttt{LoRA}) and \texttt{Mistral-7B-v0.3} (+6.98 pp vs.\ \texttt{LoRA}; +46.67 pp vs.\ \texttt{RoSA}; \texttt{MMLU} $-2.50$ pp at $8\times 8$, $-2.17$ pp at $16\times 16$).
+
+\vspace{2pt}
+{\small\textbf{Keywords:} Parameter-Efficient Fine-Tuning (PEFT) $\cdot$ Continual Learning $\cdot$ Invasion Percolation $\cdot$ Block-Sparse Tensor Cores $\cdot$ Model Merging $\cdot$ 4-Bit Quantization $\cdot$ Large Language Models $\cdot$ Statistical Physics}
+\end{list}
+\vspace{6pt}
+\textcolor{rulegray}{\hrule height 0.5pt}
+\vspace{6pt}
+
+\section{Introduction}
+
+Adapting a pretrained weight matrix $W_0 \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{in}}}$ under a strict budget of $K \ll d_{\mathrm{out}} d_{\mathrm{in}}$ trainable floats exposes a tension between expressivity, channel coverage, and catastrophic forgetting:
+\begin{enumerate}
+    \item \textbf{Low-Rank Adaptation (\texttt{LoRA})}~\citep{Hu2022LoRA} sets $\Delta W = \frac{\alpha}{r} B_{\mathrm{LoRA}} A_{\mathrm{LoRA}}$ with $K = r(d_{\mathrm{out}} + d_{\mathrm{in}})$. The constraint $\mathrm{rank}(\Delta W) \le r$ restricts compositional rewiring to a low-dimensional bottleneck. Meanwhile, $B_{\mathrm{LoRA}} A_{\mathrm{LoRA}}$ is $100\%$ dense, perturbing every entry of $W_0$ and drifting on unpracticed capabilities without replay~\citep{Biderman2024LoRALearnsLess}.
+    \item \textbf{Fixed Sparse Masks (\texttt{Random-Sparse} and \texttt{Fisher-TopK})}~\citep{Sung2021FishMask} write $\Delta W = M \odot U$ with $\|M\|_0 = K$. Because a linear layer $y = Wx$ is a bipartite operator on $K_{d_{\mathrm{out}}, d_{\mathrm{in}}}$ rather than a nearest-neighbor 2D walk, signals cross a layer in one hop and mean degree $2r \ge 2$ already exceeds the bipartite giant-component threshold (even at $0.2\%$--$6\%$ density, allowing \texttt{Random-Sparse} high effective rank). Greedy top-$K$ empirical Fisher selection ($S_{ij} = \mathbb{E}[(\partial \mathcal{L}/\partial W_{ij})^2]$), however, suffers from \emph{rank-one hub concentration}: outer-product gradients pack active entries into a few high-norm rows and columns, starving most non-hub channels within the projection.
+\end{enumerate}
+
+In statistical physics, invasion percolation (IP)~\citep{WilkinsonWillemsen1983} and self-organized critical (SOC) depinning~\citep{BakTangWiesenfeld1987} couple local threshold selection with global connectivity by advancing along the weakest perimeter barrier. In a numerical scaling study of $1+1\mathrm{D}$ driven pinned interfaces in the directed percolation depinning (DPD) universality class, Öncü Kayalar and Ayşe Erzan~\citep{KayalarErzan1999} showed that enhancing the driving force along the active tip by an inertia factor $f \ge 1$ drives a continuous crossover in the roughness exponent $\alpha$ (from $\approx 0.63$ to $1$) and growth exponent $\beta \to 3/4$ up to a persistence length $\sim f^\psi$ ($\psi \simeq 1.3$). While standard 2D site IP without trapping has fractal dimension $D_f = 91/48 \approx 1.896$ ($\approx 1.82$ with trapping), our 2D directed-field max-heap surrogate (Section~\ref{sec:kernel}) translates this inertia principle to weight matrices so unconstrained breakthrough dimension $D_f^{\mathrm{int}}(f)$ spans $1.73 \pm 0.04$ ($f=1.0$) and $1.58 \pm 0.06$ ($f=4.2$) down to $1.08 \pm 0.05$ ($f=18.0$) on $256\times 256$ uniform lattices.
+
+We map neural weight matrices onto 2D percolation lattices to construct exact-$K$ quenched (\texttt{Fractal-\allowbreak IP($f$)}), Fisher-guided (\texttt{Fisher-\allowbreak IP($f$)}), and porous-media contrastive (\texttt{Depin-\allowbreak CFisher-IP}) adapters (Fig.~\ref{fig:mechanism}). We test four core hypotheses: (H1) effective update rank ($\mathrm{erank}$) escape beyond low-rank bottlenecks, (H2) domain-specific optimal inertia $f^*$ and fractal dimension $D_f(f^*)$, (H3) static vs.\ dynamic gradient-covariance axis ordering, and (H4) surjective Fisher percolation over disconnected Top-$K$ hubs.
+
+We then extend the engine with porous-media obstacle registration, Coulomb degree repulsion, vein sealing, and perimeter depinning. For GPU execution, we implement fused Triton~\citep{Tillet2019Triton} Block Sparse Row (\texttt{BSR-16}/\texttt{BSR-8}) Tensor-Core kernels spanning Grouped-Query Attention (GQA) and Swish-Gated Linear Unit (SwiGLU) Multilayer Perceptron (MLP) layers. We evaluate in-place 4-bit NormalFloat (\texttt{NF4}) merging and sequential continual adaptation with anchor-safe learning-rate selection (ASLR) and backward transfer (\texttt{BWT}) across all eight benchmarks in Table~\ref{tab:budgets}, scaling up to \texttt{Qwen2.5-7B}~\citep{Qwen25Report2024} ($r \in \{2,\dots,32\}$ and $T=8$ stages) and \texttt{Mistral-7B-v0.3}~\citep{Jiang2023Mistral} with public \texttt{MMLU}~\citep{Hendrycks2021MMLU} (Massive Multitask Language Understanding) and \texttt{GSM8K}~\citep{Cobbe2021GSM8K} (Grade School Math 8K) retention.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=1.0\textwidth]{fig0_porous_mechanism_overview.pdf}
+    \caption{\textbf{Exact-$K$ porous-media mechanism overview.} Illustrative programmatic output of our Numba exact-$K$ kernel, thermal depinning, and \texttt{PorousObstacleRegistry} on a synthetic $96\times 96$ prior-hub landscape $R^{(0)}_{ij}$ (dashed contours: top-$15\%$ hubs $R^{(0)}_{ij} \ge 0.85$) at matched integer budget $K = r(H+W) = 384$ ($r=2$, $4.17\%$ density) per stage; \texttt{erank} values use synthetic i.i.d.\ Gaussian weights and depinning uses synthetic proxy magnitudes. Panels C--D invade raw unnormalized porous permeability $\tilde{C}^{(t)}_{ij}$ for visual contrast; Panel C includes $15\%$ perimeter depinning while Panel D shows four sequential pre-depinning stage invasions ($T_1$--$T_4$). (A) \texttt{LoRA} smears a dense rank-$2$ update over $100\%$ of coordinates and hubs. (B) Greedy \texttt{Fisher-TopK} packs $76.8\%$ of active sites inside prior hubs with $0\%$ spanning. (C) \texttt{Depin-CFisher-IP} ($f=4.2$, $\beta=2.0$, $\gamma=1.8$) deflects around hubs ($0.0\%$ hits), spans $100\%$ via its locked gold backbone, regrows $15\%$ perimeter sites ($58$ swaps), and raises effective rank to $16.9$. (D) Sequential vein precipitation routes four disjoint stages ($T_1$--$T_4$) around hubs and prior veins with $4\times 100\%$ spanning, $0.0\%$ hub hits, and $0.0\%$ cross-stage overlap.}
+    \label{fig:mechanism}
+\end{figure}
+
+\subsection{Related Work and Novelty Positioning}
+Our framework bridges four research threads:
+\par\smallskip\noindent\textbf{(1) Sparse and Regrowth PEFT:} Prior methods select weights or blocks via $L_0$ penalties (\emph{Diff Pruning}~\citep{Guo2021DiffPruning}), Fisher Top-$K$ (\emph{FISH Mask}~\citep{Sung2021FishMask}, \emph{Child-Tuning}~\citep{Xu2021ChildTuning}), Lottery-Ticket masks (\emph{LT-SFT}~\citep{Ansell2022ComposableSFT}), RigL-style~\citep{Evci2020RigL} regrowth (\emph{SpIEL}~\citep{Ansell2024SpIEL}), submatrix selection (\emph{SMT}~\citep{He2025SMT}), or co-permuted blocks (\emph{S$^2$FT}~\citep{Yang2024S2FT}). None enforce spanning percolation paths, and our thermal depinning confines regrowth to the 4-connected cluster perimeter while locking a spanning backbone.
+\par\smallskip\noindent\textbf{(2) Low-Rank + Sparse Hybrids:} \emph{RoSA}~\citep{Nikdan2024RoSA} pairs \texttt{LoRA} with greedy Top-$K$ sparse residuals ($\Delta W = B_{\mathrm{LoRA}} A_{\mathrm{LoRA}} + S_{\mathrm{res}}$) to improve single-task accuracy. Our \texttt{Hybrid-LoRA-CFisher} instead combines a rank-1 \texttt{LoRA} base with a porous-media percolation cluster to limit replay-free forgetting.
+\par\smallskip\noindent\textbf{(3) Flow Conservation and Expanders:} \emph{SynFlow}~\citep{Tanaka2020SynFlow} conserves path flow during pruning, and \emph{Deep Expander Networks}~\citep{Prabhu2018DeepExpander} construct sparse expanders from scratch. Our Coulomb degree-repulsive IP is the first constructive percolation engine uniting spanning paths with expander degree uniformity for PEFT.
+\par\smallskip\noindent\textbf{(4) Low-Forgetting Continual Fine-Tuning:} Elastic Weight Consolidation (\emph{EWC})~\citep{Kirkpatrick2017EWC} applies dense Fisher penalties, while \emph{Sparse Memory Finetuning}~\citep{Lin2025SparseMemoryFT} relies on Product-Key Memory layers and TF-IDF routing. \texttt{Contrastive-\allowbreak Fisher-IP} operates directly on standard \texttt{nn.Linear} layers and merges cleanly with zero inference overhead.
+
+\section{Exact-\texorpdfstring{$K$}{K} Inertial Percolation Formulation}
+
+\subsection{Inertial Site Invasion Kernel}\label{sec:kernel}
+Consider a layer of raw shape $H_{\mathrm{raw}} \times W_{\mathrm{raw}}$ (element-level $d_{\mathrm{out}} \times d_{\mathrm{in}}$, or $B\times B$ tile-level $(d_{\mathrm{out}}/B) \times (d_{\mathrm{in}}/B)$ for $B \in \{8, 16\}$, where all evaluated block-sparse layers satisfy exact divisibility $B \mid d_{\mathrm{out}}, B \mid d_{\mathrm{in}}$). Whenever $H_{\mathrm{raw}} > W_{\mathrm{raw}}$, the lattice is transposed so that invasion always spans the shorter axis: $H = \min(H_{\mathrm{raw}}, W_{\mathrm{raw}})$ and $W_{\mathrm{lat}} = \max(H_{\mathrm{raw}}, W_{\mathrm{raw}})$, then transposed back to $(H_{\mathrm{raw}}, W_{\mathrm{raw}})$ after mask synthesis; physically, spanning the shorter axis enforces surjective row coverage ($d_i \ge 1$ across $100\%$ of bottleneck channels). The resulting lattice has $N = H W_{\mathrm{lat}}$ sites with permeabilities $p_{ij} \in (0, 1]$. For \texttt{Fractal-IP($f$)}, $p_{ij} \sim \mathcal{U}(0,1)$; for \texttt{Fisher-IP($f$)}, $p_{ij} = q_{S,ij}$ (empirical Cumulative Distribution Function, CDF, rank-normalization of $S_{ij} = \mathbb{E}[(\partial \mathcal{L}/\partial W_{ij})^2]$); for \texttt{Contrastive-Fisher-IP}, $p_{ij} = \mathrm{rank\_norm}(\tilde{C}_{ij})$ (Section~\ref{sec:porous}). For block-sparse adapters of tile size $B \in \{8, 16\}$, tile-level Fisher scores are mean-pooled over each non-overlapping block, $\bar{S}_{ab} = \frac{1}{B^2}\sum_{(u,v)\in \mathcal{B}_{ab}} S_{uv}$ (benchmark-specific Fisher sample counts appear in Section~\ref{sec:protocol}).
+
+Invasion initializes a binary max-heap with all sites on row $i=0$ and advances toward row $H-1$ in $O((N+K)\log N)$ time when $\gamma=0$. Unchosen 4-neighbors of each invaded site are pushed onto the max-heap with baseline keys $p_{\mathrm{rep}}$ (deduplicated via a visited-state array). For $f > 1$, after invading $(i_{\mathrm{last}}, j_{\mathrm{last}})$, the kernel implements a directed-field max-heap permeability surrogate inspired by Kayalar and Erzan~\citep{KayalarErzan1999}, with $(E=0.72, 0.55, 1.35)$ calibrated once on synthetic uniform $256\times 256$ lattices and never tuned on downstream tasks:
+\begin{align}
+    \omega(\Delta i; E) &=
+    \begin{cases}
+        1, & \Delta i = +1, \\
+        \max(0,\, 1 - 0.55 E), & \Delta i = 0, \\
+        \max(0,\, 1 - 1.35 E), & \Delta i = -1,
+    \end{cases} \label{eq:omega} \\
+    p_{\mathrm{eff}}(i', j') &= \bigl[1 + (f - 1)\,\omega(\Delta i; E)\bigr]\, p_{\mathrm{rep}}(i', j'). \label{eq:meff}
+\end{align}
+The kernel compares $p_{\mathrm{eff}}$ transiently against the heap maximum without pushing boosted priorities onto the heap (at $E=0.72$, lateral weight is $0.604$ and upward weight is $0.028$). Three mathematical properties distinguish this surrogate from classic $1/f$ resistance division: (i) multiplicative boosting allows $p_{\mathrm{eff}} > 1$ while heap keys satisfy $p_{\mathrm{rep}} \le 1$, producing unconditional tip capture whenever a downward neighbor satisfies $p_{\mathrm{rep}} > 1/f$ (e.g., $p_{\mathrm{rep}} > 0.238$ at $f=4.2$); (ii) $\omega(\Delta i; E)$ encodes static downward-axis persistence rather than prior-step velocity-vector memory; and (iii) under Coulomb degree repulsion ($\gamma > 0$), $p_{\mathrm{rep}}(i,j) = p_{ij}/[1 + \gamma(d_i/\bar{d}_i + d_j/\bar{d}_j)]$ (with live active counts $d_i, d_j$ and means $\bar{d}_i = K_{\mathrm{site}}/H$, $\bar{d}_j = K_{\mathrm{site}}/W_{\mathrm{lat}}$, $K_{\mathrm{site}} = K$ element or $K_b = K/B^2$ tile) uses lazy max-heap root re-keying in $O((N + K + R_{\mathrm{rekey}})\log N)$ time ($R_{\mathrm{rekey}}$ total re-pushes; worst-case $O(K(H+W_{\mathrm{lat}}))$).
+
+\subsection{Bit-Exact Budget Matching (\texorpdfstring{$K = r(d_{\mathrm{out}} + d_{\mathrm{in}})$}{K = r(d\_out + d\_in)})}
+To guarantee exact integer parameter parity with \texttt{LoRA($r$)}, let $N_{\mathrm{break}}(f)$ denote the unconstrained breakthrough cluster mass (sites invaded before touching row $H-1$). Our kernel handles both regimes (Fig.~\ref{fig:masks}):
+\begin{itemize}
+    \item \textbf{Pruned-Backbone Regime ($N_{\mathrm{break}}(f) > K_{\mathrm{site}}$, low $f$):} Parent pointers trace the invasion-tree lineage $\mathcal{P}_{\mathrm{span}}$ from row $H-1$ back to row $0$. If $|\mathcal{P}_{\mathrm{span}}| > K_{\mathrm{site}}$, a 4-connected BFS shortest geodesic replaces it (truncating from row $0$ with $\mathrm{spanned}=\mathrm{false}$ if even the geodesic exceeds $K_{\mathrm{site}}$, explaining why \texttt{Walker2d} $r=1$ at $K=512$ on $256^2$ spans $67.5\%$--$87.5\%$ of layers). All backbone sites are locked, and the remaining $K_{\mathrm{site}} - |\mathcal{P}_{\mathrm{span}}|$ slots expand 4-connectedly via a chronological min-heap keyed by invasion time.
+    \item \textbf{Multi-Filament Regime ($N_{\mathrm{break}}(f) < K_{\mathrm{site}}$, high $f$):} Additional inertial filaments nucleate sequentially from unvisited row-$0$ seeds until exact support $\|M\|_0 = K_{\mathrm{site}}$ is reached.
+\end{itemize}
+For block-sparse adapters of tile size $B \in \{8, 16\}$, invasion operates on the tile lattice with exact tile budget $K_b = K/B^2$ (whenever $B^2 \mid K$; exact across all 7B layers studied).
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{fig1_fractal_masks_and_df.pdf}
+    \caption{\textbf{Exact-$K$ inertial invasion-percolation masks and fractal crossover.} (A1--A5) Synthetic uniform $p_{ij}\sim\mathcal{U}(0,1)$ $256\times 256$ masks at exact $K=4{,}096$ ($r=8$) across $f \in \{1.0, 2.2, 4.2, 8.0, 18.0\}$; $D_f^{\mathrm{int,1}}$ denotes the single-seed breakthrough dimension of the displayed realization. (B) Monotonic decrease of 2D surrogate breakthrough dimension $D_f^{\mathrm{int}}(f)$ ($1.73$ at $f=1.0$, $1.58$ at $f=4.2$, $1.08$ at $f=18.0$) vs.\ finite-budget mask dimension $D_f^{\mathrm{mask}}(f)$ ($n=8$ seeds, mean$\pm$1 SD, $\mathrm{ddof}=0$). (C) Transition from single-component pruned backbones ($f \le 1.5$) to multi-filament clusters ($n=8$ seeds, $\pm$1 SD shaded, clipped to valid $[0,1]$ and $\ge 0$ bounds); mean component count peaks near $f=6.0$ (${\sim}12.5$ components) before consolidating at $f=18.0$.}
+    \label{fig:masks}
+\end{figure}
+
+\subsection{Axis Ordering and Effective Update Rank}
+We compare three axis-ordering schemes sharing the exact same 2D cluster $M_{\mathrm{ord}}$ (identical $K$ and row/column degree multisets) via row/column index permutations $(\pi_{\mathrm{row}}, \pi_{\mathrm{col}})$:
+\begin{enumerate}
+    \item \textbf{Static $W_0$ Fiedler (\texttt{Fractal-IP}):} Axes follow the Fiedler eigenvector $\mathbf{v}_2$~\citep{Fiedler1973Algebraic} of the $k$-Nearest-Neighbor ($k$-NN, $k_{\mathrm{nn}}=32$) positive cosine-affinity Laplacian of frozen $W_0$ (for BSR tile adapters, the $(H_b \times W_b)$ signed-RMS tile summary of $W_0$; absolute correlations with sparse \texttt{eigsh} and $10^{-4}$ sequential path floor when $n > 2{,}048$).
+    \item \textbf{Random Permutation Control (\texttt{Fractal-IP-Permuted}):} Uniform random permutations replace $(\pi_{\mathrm{row}}, \pi_{\mathrm{col}})$, isolating 2D Fiedler contiguity from degree structure.
+    \item \textbf{Dynamic Gradient-Covariance Fiedler (\texttt{Fractal-IP-Grad}, \texttt{Fisher-IP-Grad}):} Axes follow Fiedler eigenvectors of empirical gradient correlations from $C_{\mathrm{row}} = \mathbb{E}[G G^\top]$ and $C_{\mathrm{col}} = \mathbb{E}[G^\top G]$ ($G = \partial \mathcal{L}/\partial W$) over 8 shuffled training micro-batches.
+\end{enumerate}
+Adapters store only the 1D trainable vector $\theta \in \mathbb{R}^K$, zero-initialized so $\Delta W_0 \equiv 0$. Update dimensionality is quantified via the Roy--Vetterli effective rank~\citep{RoyVetterli2007Erank}, $\mathrm{erank}(\Delta W) = \exp(-\sum_k \tilde{\sigma}_k \ln \tilde{\sigma}_k)$, where $\tilde{\sigma}_k = \sigma_k / \sum_j \sigma_j$ with the convention $0 \ln 0 = 0$.
+
+\subsection{Porous-Media Solidification, Vein Sealing \& Perimeter Depinning}\label{sec:porous}
+Table~\ref{tab:taxonomy} summarizes all evaluated adapter variants. Porous-media contrastive adapters fix tip inertia at $f = 4.2$, obstacle exponent $\beta = 2.0$, and Coulomb repulsion $\gamma = 1.8$. Let $q_{\mathrm{task},ij}^{(t)}, q_{\mathrm{prior},ij} \in (0,1]$ denote empirical CDF quantiles of task Fisher $S_{\mathrm{task}}^{(t)}$ and task-agnostic prior Fisher $S_{\mathrm{prior}}$. Single-stage \texttt{Contrastive-Fisher-IP} computes $C_{ij} = q_{\mathrm{task},ij}\,\max(1 - q_{\mathrm{prior},ij}, 1/N)^{\beta}$, treating high-$q_{\mathrm{prior}}$ coordinates as low-permeability obstacles. Across sequential stages $t = 1, \dots, T$, a cumulative obstacle registry initializes $R^{(0)}_{ij} = \min(1 - 10^{-6}, q_{\mathrm{prior},ij})$ from the Universal Prior Anchor Pack, computes stage-$t$ permeability, and—in the \texttt{Global} solidification mode (\texttt{Depin-CFisher-IP Global}, default for Sections~4.4--4.6 and 4.8)—updates the rock map via
+\begin{align}
+    C^{(t)}_{ij} &= q_{\mathrm{task},ij}^{(t)} \,\max\!\bigl(1 - R^{(t-1)}_{ij},\, 10^{-6}\bigr)^{\beta}, &
+    R^{(t)}_{ij} &= \min\!\Bigl(1 - 10^{-6},\; \max\!\bigl(R^{(t-1)}_{ij},\, \lambda_t\, q_{\mathrm{task},ij}^{(t)}\bigr)\Bigr), \label{eq:porous}
+\end{align}
+with $\beta = 2.0$ and solidification rate $\lambda_t = 0.90$. Here $1/N$ (single-stage) and $10^{-6}$ (continual) clamp \emph{pore openness} $(1 - R_{ij})$ \emph{before} raising to $\beta$, after which open pores undergo a second empirical-CDF rank-normalization onto $\{1/N_{\mathrm{open}}, \dots, 1\}$ (preserving exact $0$ on sealed $V^{(t-1)}$ entries): $p^{(t)}_{ij} = \mathrm{rank\_norm}(\tilde{C}^{(t)}_{ij})$. Because $f > 1$ and $\gamma > 0$ are not invariant to nonlinear monotone rescaling, this second rank-normalization actively flattens heavy-tailed Fisher spectra onto $\mathcal{U}(0,1]$ so $(f, E, \gamma)$ preserve consistent tip-capture probabilities across layers.
+
+Under \emph{invaded-channel mineral precipitation} (\texttt{Depin-CFisher-IP Vein}), only coordinates in the post-depinning active mask support $\mathrm{supp}(M^{(t)})$ are sealed, and the registry maintains a cumulative binary vein mask $V^{(t-1)} = \bigcup_{\tau < t} \mathrm{supp}(M^{(\tau)})$:
+\begin{align}
+    R^{(t)}_{ij} &=
+    \begin{cases}
+        \min\!\bigl(1 - 10^{-6},\, \max(R^{(t-1)}_{ij},\, 0.98)\bigr), & (i,j) \in \mathrm{supp}(M^{(t)}), \\
+        R^{(t-1)}_{ij}, & \text{otherwise},
+    \end{cases} \nonumber \\
+    \tilde{C}^{(t)}_{ij} &=
+    \begin{cases}
+        0, & (i,j) \in V^{(t-1)} \text{ and } |V^{(t-1)}| \le N_{\mathrm{tile}} - K_b, \\
+        C^{(t)}_{ij}, & \text{otherwise},
+    \end{cases} \label{eq:vein}
+\end{align}
+where $N_{\mathrm{tile}} = H W_{\mathrm{lat}}$ is the total number of tiles in the layer. Because $(1 - 0.98)^2 = 4 \times 10^{-4} > 0$ only discourages reuse, setting $\tilde{C}^{(t)}_{ij} = 0$ on $V^{(t-1)}$ guarantees exact $0.00\%$ cross-stage tile collision whenever at least $K_b$ unsealed pores remain (Fig.~\ref{fig:mechanism}C--D).
+
+For \emph{backbone-locked thermal depinning}, we lock the spanning path $\mathcal{P}_{\mathrm{span}}$, prune $\mathrm{round}(\rho_{\mathrm{depin}} K_{\mathrm{site}})$ ($\rho_{\mathrm{depin}} = 0.15$ of \emph{total} active sites/tiles $K_{\mathrm{site}}$, drawn from non-backbone active sites and capped at available non-backbone count) weakest entries scored by $|\Delta W_{ij}|$ (element) or tile Frobenius norm $\|\Delta W_B\|_F$ (block), and re-invade an equal count of highest-permeability unvisited 4-neighbor perimeter sites. Surviving coordinates retain \texttt{AdamW} momentum; regrown coordinates reset first moment to $0$ and initialize second moment (\texttt{exp\_avg\_sq}) to the mean of surviving coordinates. Single-stage runs depin at one-third of training epochs using live mid-training squared gradients; continual block-sparse runs depin at midpoint reusing stage-start contrastive tile-Fisher permeability to avoid a mid-stage 7B Fisher pass. Bit-exact \texttt{Hybrid-LoRA-CFisher} selects $r_{\mathrm{LoRA}} = \min\{c \in \{1, \dots, r-1\} : B^2 \mid (r - c)(d_{\mathrm{out}} + d_{\mathrm{in}})\}$, yielding a $1+(r-1)$ split across all \texttt{Symbolic} and LLM layers and a $2+6$ split on the 24 \texttt{ViT-Small} MLP projections in $16\times 16$ mode at $r=8$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Taxonomy of all evaluated parameter-efficient adapter variants at matched integer budget $K = r(d_{\mathrm{out}} + d_{\mathrm{in}})$. Short plot abbreviations appear in parentheses. Standard \texttt{Depin-CFisher-IP} uses \texttt{Global} solidification (Eq.~\eqref{eq:porous}) unless tagged \texttt{Vein} (Eq.~\eqref{eq:vein}).}
+\label{tab:taxonomy}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Variant (Plot Label)} & \textbf{Structure} & \textbf{Landscape} & \textbf{Rep.\ $\gamma$ / Obst.\ $R$} & \textbf{Depin.} \\
+\midrule
+\texttt{LoRA} & Dense $B_{\mathrm{LoRA}}A_{\mathrm{LoRA}}$ & None & None & No \\
+\texttt{Random-Sparse} (\texttt{Rand-Sp}) & Sparse exact-$K$ & Uniform random & None & No \\
+\texttt{Fisher-TopK} (\texttt{Fish-TK}) & Sparse exact-$K$ & Greedy top-$K$ $S_{\mathrm{task}}$ & None & No \\
+\texttt{RoSA-Hybrid} (\texttt{RoSA}) & \texttt{LoRA} + Top-$K$ sparse & Greedy top-$K$ $S_{\mathrm{task}}$ & None & No \\
+\texttt{Fractal-IP} / \texttt{Perm} / \texttt{Grad} & Sparse IP ($f \ge 1$) & Uniform $\mathcal{U}(0,1)$ & $\gamma=0$, none & No \\
+\texttt{Repulsive-Fractal-IP} (\texttt{Repuls-IP}) & Sparse IP ($f=4.2,18$) & Uniform $\mathcal{U}(0,1)$ & $\gamma=1.8$, none & No \\
+\texttt{Depin-Fractal-IP} (\texttt{Depin-Frac}) & Sparse IP ($f=18$) & Uniform $\mathcal{U}(0,1)$ & $\gamma=1.8$, none & 1/3 live \\
+\texttt{Fisher-IP} / \texttt{Grad} (\texttt{Fish-IP}) & Sparse IP ($f \ge 1$) & Rank-norm $S_{\mathrm{task}}$ & $\gamma=0$, none & No \\
+\texttt{Contrastive-Fisher-TopK} (\texttt{CFisher-TopK}) & Sparse exact-$K$ & Greedy top-$K$ $C_{ij}$ & $\gamma=0$, $R^{(0)}$ ($\beta=2$) & No \\
+\texttt{Contrastive-Fisher-IP} (\texttt{CFisher-IP}) & Sparse IP ($f=4.2$) & Rank-norm $C_{ij}$ & $\gamma=1.8$, $R^{(0)}$ ($\beta=2$) & No \\
+\texttt{Depin-CFisher-IP Global} (\texttt{Depin-CF}) & Sparse IP ($f=4.2$) & Rank-norm $C^{(t)}_{ij}$ & $\gamma=1.8$, Eq.~\eqref{eq:porous} & Yes \\
+\texttt{Depin-CFisher-IP Vein} (\texttt{Vein}) & Sparse IP ($f=4.2$) & Rank-norm $\tilde{C}^{(t)}_{ij}$ & $\gamma=1.8$, Eq.~\eqref{eq:vein} & Yes \\
+\texttt{Hybrid-LoRA-CFisher} (\texttt{Hybrid-CF}) & \texttt{LoRA} + \texttt{CFisher-IP} & Rank-norm $C^{(t)}_{ij}$ & $\gamma=1.8$, Eq.~\eqref{eq:porous} & Yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Block-Spanning Ratio \& Fused Triton BSR Kernels}\label{sec:bsr}
+For tile size $B \times B$ at rank $r$ on a layer of shape $d_{\mathrm{out}} \times d_{\mathrm{in}}$ (oriented so invasion spans the shorter axis), $K_b = K/B^2$ tiles can cover at most $K_b$ of the $\max(d_{\mathrm{out}}, d_{\mathrm{in}})/B$ long-axis tile columns. Thus, the long-axis tile-coverage ratio satisfies
+\begin{equation}
+    \eta(B) = \frac{r(d_{\mathrm{out}} + d_{\mathrm{in}})}{B \max(d_{\mathrm{out}}, d_{\mathrm{in}})} \ge 1
+    \quad \Longleftrightarrow \quad
+    B \le r\!\left(1 + \frac{\min(d_{\mathrm{out}}, d_{\mathrm{in}})}{\max(d_{\mathrm{out}}, d_{\mathrm{in}})}\right) \equiv B_{\mathrm{crit}}. \label{eq:bcrit}
+\end{equation}
+When $\eta(B) < 1$, at least $1 - \eta(B)$ of long-axis channels remain unreachable (whereas short-axis spanning $K_b \ge H_b$ is already satisfied at $r=8, B=16$). On \texttt{Qwen2.5-7B} at $r=8$, $B_{\mathrm{crit}} = 9.14$ on the 56 GQA \texttt{k,v} projections ($512\times 3584$, $\eta(16)=0.571$), $9.51$ on the 84 SwiGLU MLP projections ($18944\times 3584$, $\eta(16)=0.595$), and $16.00$ on the 56 square \texttt{q,o} projections ($3584^2$, $\eta(16)=1.00$). Thus, $16\times 16$ falls sub-critical on all 140 rectangular 7B layers, whereas $8\times 8$ is super-critical ($\eta(8) = 1.14$--$2.00$). On \texttt{Mistral-7B-v0.3} ($r=8$, 32{,}768-token vocabulary), wider heads yield $B_{\mathrm{crit}} = 10.00$ (GQA \texttt{k,v}) and $10.29$ (MLP), with $\eta(16) = 0.625$--$0.643$.
+
+To execute sparse updates without materializing dense $(d_{\mathrm{out}}, d_{\mathrm{in}})$ workspaces, we implement fused Triton~3.9~\citep{Tillet2019Triton} \texttt{BSR-16} and 2-tile-packed \texttt{BSR-8} Tensor-Core kernels at sequence batch size $N_{\mathrm{tok}}=1{,}024$: forward Sparse-Dense Matrix Multiplication (\texttt{SpMM}), lock-free transposed \texttt{SpMM} for input gradients $\delta X = \delta Y\,\Delta W$, and indexed Sampled Dense-Dense Matrix Multiplication (\texttt{SDDMM}) for tile gradients (packing pairs of $8\times 8$ tiles into $16\times 16$ \texttt{tl.dot} operations), paired with hook-streamed tile-Fisher accumulation ($\sim 102$~MB on a 7B model).
+
+\begin{table}[!htbp]
+\centering
+\caption{Audited bit-exact trainable adapter float budgets $K$ across all eight benchmarks (2{,}458 sequential single-GPU stage and calibration runs). Percentages divide $K$ by the adapted-projection parameter count (\texttt{Qwen2.5-1.5B}: $154{,}140{,}672$ across 112 \texttt{q,k,v,o} and $1{,}310{,}195{,}712$ across 196 Attn+MLP; \texttt{Qwen2.5-7B}: $6{,}525{,}288{,}448$; \texttt{Mistral-7B-v0.3}: $6{,}979{,}321{,}856$). Identical unfrozen task output heads are co-trained across all PEFT methods on \texttt{Walker2d} ($+5{,}911$ floats), \texttt{EuroSAT} ($+3{,}850$), and \texttt{DTD} ($+18{,}095$); \texttt{Symbolic} and all LLMs add $0$ head floats. $^*$5-octave \texttt{Qwen2.5-7B} scaling additionally evaluates $r \in \{2, 4, 16, 32\}$ ($K = 5.05\mathrm{M}$, $10.09\mathrm{M}$, $40.37\mathrm{M}$, and $80.74\mathrm{M}$ floats/stage).}
+\label{tab:budgets}
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+\textbf{Benchmark} & \textbf{Model (Layers)} & \textbf{$r=1$ ($K$)} & \textbf{$r=8$ ($K$)} & \textbf{Seeds} & \textbf{Metrics} \\
+\midrule
+1. Walker2d~\citep{Todorov2012MuJoCo} & MLP-ResNet (8, $256^2$) & 4,096 (0.78\%) & 32,768 (6.25\%) & 5 & Pert.\ \& Clean Return \\
+2. EuroSAT~\citep{Dosovitskiy2021ViT,Helber2019EuroSAT} & ViT-S/16 (36, $d=384$) & 64,512 (0.33\%) & 516,096 (2.65\%) & 5 & 20-shot Top-1 Acc \\
+3. DTD~\citep{Dosovitskiy2021ViT,Cimpoi2014DTD} & ViT-S/16 (36, $d=384$) & 64,512 (0.33\%) & 516,096 (2.65\%) & 5 & 8-shot Top-1 Acc \\
+4. Symbolic Shift & 4-L Causal Transf.\ (16, $d=256$) & 16,384 (0.52\%) & 131,072 (4.17\%) & 5 & Mod-19 \texttt{OP\_0}, \texttt{OP\_1..3} \\
+5. Qwen2.5-1.5B~\citep{Qwen25Report2024} & 112 \texttt{q,k,v,o} ($d=1536$) & 272,384 (0.18\%) & 2.18M (1.41\%) & 3 & \texttt{Titan-23}, PPL, Math \\
+6. Qwen2.5-1.5B Cont. & 196 Attn+MLP & --- & 9.23M (0.70\%) & 3 & 4-Stg (\texttt{bf16}/\texttt{NF4}), BWT \\
+7. Qwen2.5-7B Cont. & 196 Attn+MLP & --- & 20.19M (0.31\%)$^*$ & 3 & 4/8-Stg, MMLU, GSM8K \\
+8. Mistral-7B-v0.3~\citep{Jiang2023Mistral} & 224 Attn+MLP & --- & 20.97M (0.30\%) & 3 & 4-Stg, MMLU, GSM8K \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experimental Protocol}\label{sec:protocol}
+
+\textbf{Run Breakdown, Fisher Accumulation, and Hardware.} The 2{,}458 sequential single-GPU runs comprise 2{,}150 evaluation runs/stages plus 308 validation LR-calibration fits: 1{,}448 core H1--H4 runs (1{,}320 evaluation + 128 LR fits), 160 dynamic-ordering runs, 69 single-task \texttt{Qwen2.5-1.5B} runs (57 evaluation + 12 LR fits), 237 porous/repulsion/depinning/hybrid runs (145 core + 36 LLM evaluation + 56 LR trials), 128 \texttt{Qwen2.5-1.5B} continual runs (96 merge stages + 32 LR fits), 112 \texttt{Qwen2.5-7B} 4-stage runs (84 stages + 28 LR fits), 144 \texttt{Qwen2.5-7B} 5-octave runs (108 stages + 36 LR fits across 27 trajectories), 96 \texttt{Qwen2.5-7B} 8-stage runs ($12 \times 8$ stages reusing calibrated 7B LRs), and 64 \texttt{Mistral-7B-v0.3} runs (48 stages + 16 ASLR fits).\footnote{In the released code and data archive, raw \texttt{lr\_calibration\_runs.jsonl} contains 160 lines (128 unique core fits plus 32 duplicate \texttt{Walker2d} alias rows), single-task LLM LRs reside in \texttt{llm\_lr\_calibration.json}, porous/hybrid calibration JSONs persist the 8 winning scalar LRs selected across 32 grid points (56 validation fits), and the 27 five-octave trajectories split across \texttt{b1\_scaling/} (12 trajectories; its post-processed summary JSON stamps the local aggregation GPU string while logged base metrics confirm L4 execution) and \texttt{r\_curve/} (15 trajectories).} Empirical task-Fisher scores use 2 training batches on core and single-task \texttt{Qwen2.5-1.5B} benchmarks, 8 shuffled micro-batches when co-estimating gradient covariance, and 32 examples (task or anchor; 16 in 1.5B LR calibration) on \texttt{Qwen2.5-1.5B} continual, \texttt{Qwen2.5-7B}, and \texttt{Mistral-7B-v0.3}. Dedicated NVIDIA L4 (24~GB) GPUs executed the 4-stage and 5-octave \texttt{Qwen2.5-7B} tracks; an NVIDIA GeForce RTX 4080 SUPER (16~GB) executed all other benchmarks.
+
+\textbf{Benchmarks and Evaluation Slices.} Vision adaptation uses Vision Transformer Small (\texttt{ViT-S/16}) on \texttt{EuroSAT} and Describable Textures Dataset (\texttt{DTD}). \emph{Walker2d} tests continuous MuJoCo~\citep{Todorov2012MuJoCo} control under simultaneous $2.2\times$ right-leg mass and body inertia scaling, $1/2.2$ weakened right-leg actuator gear, and $0.45\times$ floor friction (unadapted return $357.7$). \emph{Symbolic Shift} trains a 4-layer causal Transformer on four 2-step $\mathbb{Z}_{19}$ operators, then shifts only \texttt{OP\_0} from $(x+2y)z$ to $(2x+3y)+2z \bmod 19$ while measuring zero-replay retention on unseen \texttt{OP\_1..3}. All LLM reasoning and continual suites are synthetic structured benchmarks built from deterministic generators with disjoint held-out splits. \emph{Titan-23} generates 12 two-step $\mathbb{Z}_{23}$ chain-of-thought (CoT) templates (336 train / 96 val / 240 test; 28/8/20 per template, disjoint triples). \emph{MathRet} evaluates 1-shot decimal 2-step arithmetic (60 items in single-task \texttt{Qwen2.5-1.5B}; 90 items in continual suites).
+
+Continual merging runs across disjoint enterprise domains (192 train / 48 val / 80 test per domain): \texttt{T1\_SQL} (SQL aggregation), \texttt{T2\_Clinical} (allergy-aware dosing protocols), \texttt{T3\_Tool\_API} (JSON API synthesis), \texttt{T4\_Titan} (modular arithmetic CoT), \texttt{T5\_Cypher\_Graph} (Neo4j Cypher queries), \texttt{T6\_Sec\_Firewall} (zero-trust firewall policies), \texttt{T7\_K8s\_Manifest} (Kubernetes patch manifests), and \texttt{T8\_PromQL\_Telemetry} (PromQL alert expressions). All \texttt{Titan-23} and \texttt{T1}--\texttt{T8} accuracy evaluations use normalized exact-match under greedy decoding (a 112-token \texttt{T1\_SQL} cap applied to all logged continual runs; the default cap in the released code is 144 tokens). Language retention reports perplexity (PPL) on \texttt{WikiText-2}~\citep{Merity2017PointerSentinel} test slices (48 paragraphs in single-task \texttt{Qwen2.5-1.5B}, base PPL $17.27$; 32 paragraphs in continual suites, base PPL $16.64$ on 1.5B and $10.32$ on 7B: L4 $10.321$, RTX 4080S $10.315$). Public retention uses fixed stratified slices of 5-shot \texttt{MMLU}~\citep{Hendrycks2021MMLU} (200 items, 20/subject $\times$ 10) and 4-shot \texttt{GSM8K}~\citep{Cobbe2021GSM8K} (100 items). Stage-0 obstacles and anchor-safe LR calibration share a built-in 32-sequence Universal Prior Anchor Pack (four 8-sequence strata truncated at 192 tokens: encyclopedic science/history prose, multi-step math derivations, Python/SQL code, and JSON/tool-use turns), strictly disjoint from \texttt{WikiText-2} test, \texttt{MMLU}, \texttt{GSM8K}, and \texttt{T1}--\texttt{T8}.
+
+\textbf{Optimization, ASLR, and Statistics.} All adapters train in \texttt{bfloat16} (\texttt{bf16}) with \texttt{AdamW}~\citep{Loshchilov2019AdamW} (weight decay $10^{-4}$ on \texttt{Walker2d}, $0.01$ on all other benchmarks; $\alpha = r$ so $\alpha/r = 1$; continual runs use 4 epochs/stage and effective batch size 16). \texttt{RoSA-Hybrid (1+7)} pairs a rank-1 \texttt{LoRA} base with rank-7 greedy Top-$K$ sparse residuals. Per-family learning rates (LRs) are tuned on disjoint validation splits over 4-point grids ($\{3\times 10^{-4}, 10^{-3}, 3\times 10^{-3}, 10^{-2}\}$ for core PEFT; $\{3\times 10^{-5}, 10^{-4}, 3\times 10^{-4}, 10^{-3}\}$ for \texttt{Full-FT}; $\{10^{-4}, 3\times 10^{-4}, 10^{-3}, 3\times 10^{-3}\}$ for porous/depinning and all LLMs). On 7B continual tracks, ASLR maximizes $(\mathrm{round}(\mathrm{Acc}_{\mathrm{val}}, 4),\; -\mathrm{round}(\mathcal{L}_{\mathrm{anchor}}, 6),\; -\mathcal{L}_{\mathrm{val}})$ using post-merge Stage-1 anchor Negative Log-Likelihood (NLL) $\mathcal{L}_{\mathrm{anchor}}$, whereas non-ASLR maximizes $(\mathrm{round}(\mathrm{Acc}_{\mathrm{val}}, 6),\; -\mathcal{L}_{\mathrm{val}},\; -\mathcal{L}_{\mathrm{anchor}})$. On \texttt{Qwen2.5-1.5B} continual merging, calibration selected the smallest grid LR maximizing strict validation accuracy $\mathrm{Acc}_{\mathrm{val}}$ (without NLL tie-breaking), and the 4-bit \texttt{NF4} track scored unmerged candidate adapters prior to re-quantized merging.
+
+In sequential $T$-stage merging with accuracy matrix $A_{t,j}$, we report $\mathrm{AvgAcc}_T = \frac{1}{T}\sum_j A_{T,j}$, $\mathrm{Diag} = \frac{1}{T}\sum_j A_{j,j}$, $\mathrm{BWT} = \frac{1}{T-1}\sum_{j<T}(A_{T,j}-A_{j,j})$, and $\mathrm{MeanColl}$ (mean fraction of stage-$t$ active tiles intersecting $\bigcup_{\tau<t} \mathrm{supp}(M^{(\tau)})$ for $t \ge 2$). Automated 375-test audits verify exact-$K$ parity, zero leakage, and bit-identical frozen base weights. Tables report $\mathrm{mean} \pm \mathrm{std}$ using population SD ($\mathrm{ddof}=0$, which scales $n=3$ spreads by $\sqrt{2/3}\approx 0.816$ relative to sample SD); paired two-sided $t$-tests use unbiased $\mathrm{ddof}=1$ (uncorrected $p$-values). Because 7B tracks use $n=3$ seeds (2 degrees of freedom), moderate differences warrant cautious interpretation: under within-track Holm--Bonferroni correction, all five octaves of \texttt{Qwen2.5-7B} \texttt{WikiText-2} PPL shielding (max adjusted $p=0.0245$) and 8-stage \texttt{AvgAcc$_8$} ($+17.97\text{ pp}$, $p=0.0021$) remain significant, whereas borderline $r=8$ and $r=32$ \texttt{AvgAcc$_4$} gains ($p \approx 0.032$--$0.033$) are uncorrected.
+
+\section{Empirical Results}
+
+\subsection{Full-Rank Escape and Domain-Specific Inertia (H1 \& H2)}
+Figure~\ref{fig:erank} confirms \textbf{H1}. At $r=8$ with $f=4.2$, \texttt{Fractal-IP} reaches $\mathrm{erank}(\Delta W) = 135.79$ on \texttt{Symbolic} ($33.0\times$ above \texttt{LoRA}'s $4.12$), $110.61$ on \texttt{Walker2d} ($17.1\times$ vs.\ $6.45$), $178.17$ on \texttt{EuroSAT} ($27.2\times$ vs.\ $6.54$), $181.41$ on \texttt{DTD} ($26.3\times$ vs.\ $6.89$; $324.54$ at $f=18.0$), and $291.98$ on \texttt{Qwen2.5-1.5B} ($50.8\times$ vs.\ $5.745$), whereas \texttt{LoRA} terminates abruptly at $k = r$. On modular \texttt{Symbolic} routing ($K=131{,}072$), \texttt{LoRA} collapses to $12.25\% \pm 10.98\%$ ($5.84\%$ sibling retention), while \texttt{Fractal-IP ($f=18.0$)} reaches $51.37\% \pm 0.74\%$ ($+39.12\text{ pp}$, $p=0.0023$; $26.26\%$ retention). On \texttt{Walker2d} ($K=32{,}768$), \texttt{Fractal-IP} ($f=18.0$) attains perturbed return $3196.3 \pm 49.8$ vs.\ \texttt{LoRA}'s $3102.5 \pm 85.0$ ($p=0.0296$) and \texttt{Full-FT}'s $2943.7 \pm 139.7$. On \texttt{EuroSAT} ($K=516{,}096$), \texttt{Fractal-IP} surpasses \texttt{Random-Sparse} in $1\times 1$ mode ($f=2.2$, $+0.86\text{ pp}$, $p=0.0169$) and achieves $91.52\% \pm 0.48\%$ in $16\times 16$ mode ($f=8.0$, $p=0.7191$, not significant [n.s.] vs.\ \texttt{LoRA}'s $91.16\% \pm 1.92\%$). On single-task few-shot \texttt{ViT-Small} vision shifts (without forgetting or 4-bit merging), dense \texttt{LoRA} slightly leads or ties sparse masks via beneficial low-rank capacity regularization; on discrete \texttt{Symbolic} lookup routing, \texttt{Random-Sparse} slightly exceeds \texttt{Fractal-IP} ($52.81\% \pm 1.23\%$ vs.\ $51.37\% \pm 0.74\%$) via uniform bipartite expansion.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{fig3_erank_and_spectra.pdf}
+    \caption{\textbf{Effective update rank and singular spectra (H1).} (A) At identical float count $K$ ($r=8$, mean$\pm$1 SD, $\mathrm{ddof}=0$; $n=5$ core tasks, $n=3$ \texttt{Qwen2.5-1.5B} with \texttt{Full-FT} omitted), \texttt{Fractal-IP} ($f=4.2$) exceeds \texttt{LoRA}'s rank-$8$ cap by $17\times$--$51\times$ ($291.98\pm 4.67$ vs.\ $5.745\pm 0.021$ on \texttt{Qwen2.5-1.5B}, $50.8\times$). (B) Normalized singular-value decay on \texttt{DTD} ($n=5$, $r=4,8$ \& Full-FT) with linear tail zoom inset (0.35--1.03); exact-zero \texttt{LoRA} values ($k > r$) are clamped to $10^{-7}$ for log plotting.}
+    \label{fig:erank}
+\end{figure}
+
+Figure~\ref{fig:h2} shows \textbf{H2} is \emph{directionally supported}: mean optimal inertia shifts systematically across domains from dense sponges on smooth vision to quasi-1D filaments on discrete routing, though single-domain paired peak-vs.-extreme tests reach significance mainly at $r=8$. \texttt{EuroSAT} peaks at low inertia ($f^*=2.2$: $89.50\%$ at $r=4$, n.s.; $90.46\%$ at $r=8$, $p=0.0274$ vs.\ $f=18$). \texttt{Walker2d} peaks at $f^*=4.2$ for $r=4$ ($3124.0$, n.s.) and $f^*=18.0$ for $r=8$ ($3196.3$, $p=0.0569$ vs.\ $f=1$). \texttt{DTD} remains flat around $f^*=4.2$ ($65.47\%$ at $r=4$ and $64.89\%$ at $r=8$, all $p \ge 0.2195$ vs.\ $f=1$ and $f=18$). \texttt{Symbolic} climbs toward multi-filament $f^*=18.0$ ($41.78\%$ at $r=4$, n.s.; $51.37\%$ at $r=8$, $p=0.0219$ vs.\ $f=1$).
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{fig2_score_vs_df_domains.pdf}
+    \caption{\textbf{Domain-specific optimal inertia $f^*$ (H2).} Multi-seed test scores (mean$\pm$1 SD, $\mathrm{ddof}=0$, $n=5$) vs.\ log tip inertia $f$ at $r=4$ (A--D) and $r=8$ (E--H), with calibrated $256^2$ square-lattice intrinsic dimension $D_f^{\mathrm{int}}(f)$ on the top axis. Multiplicative x-dodge separates \texttt{Ordered Fractal-IP}, \texttt{Permuted}, and \texttt{Fisher-IP} ($f=2.2$ not evaluated for \texttt{Fisher-IP}) at their true $f$ coordinates.}
+    \label{fig:h2}
+\end{figure}
+
+\subsection{Fisher-Guided Connectivity (H4) and Axis Ordering (H3)}
+Confirming \textbf{H4} (Fig.~\ref{fig:h4}), \texttt{Fisher-IP} replaces disconnected element-level \texttt{Fisher-TopK} hubs ($0\%$ spanning across core tasks; $0.9\%$--$1.8\%$, mean $1.2\%$, on \texttt{Qwen2.5-1.5B} $r=1$) with $97.2\%$--$100.0\%$ element spanning on \texttt{DTD} ($r=1$), $99\%$--$100\%$ on \texttt{Symbolic}, \texttt{EuroSAT}, $r \ge 4$ \texttt{DTD}, and \texttt{Qwen2.5-1.5B}, and $67.5\%$--$87.5\%$ on \texttt{Walker2d} ($r=1$; mean $78.1\%$ across $f$, $75.0\%$ at $f=4.2$, $87.5\%$ at $f=8.0$). With \textbf{zero test-set tuning (fixed $f=4.2$)}, \texttt{Fisher-IP} achieves \textbf{9/14 strict wins} over \texttt{Fisher-TopK} ($6$ at $p<0.05$: \texttt{EuroSAT} $r=8$ $p=0.0237$; \texttt{DTD} $r=1$ $p=0.0389$, $r=4$ $p=0.0007$, $r=8$ $p=0.0014$; \texttt{Symbolic} $r=1$ $p=0.0131$, $r=8$ $p=0.0021$), \textbf{1 exact tie} (\texttt{Symbolic} $r=2$: both $5.21\%$), and 4 non-significant losses (\texttt{Walker2d} $r=2,8$, \texttt{EuroSAT} $r=4$, \texttt{Symbolic} $r=4$). As a post-hoc upper-bound envelope, oracle best-$f$ selection over $\{1.0, 4.2, 8.0, 18.0\}$ reaches 12/14 wins ($8$ at $p<0.05$, including $+6.94\text{ pp}$ on $r=8$ \texttt{DTD} and $+9.63\text{ pp}$ on $r=8$ \texttt{Symbolic}).
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{fig5_fisher_ultrasparse_h4.pdf}
+    \caption{\textbf{Fisher-guided percolation vs.\ disconnected FISH Mask (H4).} Mean$\pm$1 SD ($\mathrm{ddof}=0$, $n=5$ seeds, slight multiplicative x-dodge applied for legibility). Fixed $f=4.2$ (dashed green, zero test-set tuning) achieves 9/14 strict wins ($6$ at $p<0.05$), 1 exact tie (\texttt{Symbolic} $r=2$), and 4 non-significant losses against \texttt{Fisher-TopK}; post-hoc oracle best-$f$ (solid dark green) reaches 12/14 wins. Note: $r=2$ was omitted on \texttt{ViT-Small} benchmarks.}
+    \label{fig:h4}
+\end{figure}
+
+Turning to \textbf{H3}, static $W_0$ Fiedler ordering matches random axis permutation on $58/60$ paired 5-seed conditions ($p \ge 0.05$; exceptions: $16\times 16$ \texttt{EuroSAT} at $f=18.0$, $+0.74\text{ pp}$, $p=0.0036$; $1\times 1$ \texttt{Symbolic} at $f=1.0$, $-1.97\text{ pp}$, $p=0.0078$), falsifying static \textbf{H3}. Why does 2D inertial percolation still work so reliably on permutation-equivariant linear maps? Three bipartite invariants survive axis permutation: (1) top-to-bottom 2D spanning acts as a constructive \emph{surjective short-axis channel-coverage regularizer} ($d_i \ge 1$), preventing rank-one \texttt{Fisher-TopK} hub collapse; (2) effective rank ($\mathrm{erank}$), Coulomb degree repulsion ($\gamma$), and rectangular long-axis tile reachability ($\eta(B), B_{\mathrm{crit}}$) are strict bipartite invariants; and (3) porous obstacles ($R^{(t)}$) and vein sealing ($V^{(t-1)}$) act in fixed weight coordinates across sequential merges. Dynamic gradient-covariance ordering (160 runs; Fig.~\ref{fig:llm}A shows 10 key pairs out of 34 evaluated) yields 2 positive and 2 negative shifts among 32 core uncorrected paired tests; only \texttt{Symbolic Fisher-IP} survives Bonferroni correction ($\alpha=0.05/32=0.00156$). Smooth visual manifolds gain slightly (\texttt{EuroSAT} \texttt{Fractal-IP-Grad}: $+0.42\text{ pp}$, $p=0.0146$; \texttt{DTD} \texttt{Fisher-IP-Grad}: $+0.95\text{ pp}$, $p=0.0194$). Conversely, \texttt{Walker2d} $1\times 1$ ($f=18.0$) drops $-95.3$ ($p=0.0405$), and \texttt{Symbolic} \texttt{Fisher-IP-Grad} decreases $-11.52\text{ pp}$ ($p=0.0014$) because gradient-covariance sorting concentrates high-Fisher neurons inside a single corner block.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{fig8_dynamic_ordering_and_llm.pdf}
+    \caption{\textbf{Dynamic gradient-covariance ordering (A) and \texttt{Qwen2.5-1.5B} evaluation (B--D).} (A) Unbiased paired shifts ($\pm$1 SEM, standard error of the mean, $\mathrm{ddof}=1$, 10 key pairs of 34 evaluated; $n=5$ core, $n=3$ \texttt{Qwen2.5-1.5B}; $^\dagger$Bonferroni cutoff $0.05/32$ on core tests). (B--D) Error bars show $\pm$1 SD ($\mathrm{ddof}=0$, $n=3$ seeds); upper error bars in (C) are clipped at $100\%$. (B) At $r=1$ ($K=272\mathrm{k}$), \texttt{Fisher-IP} leads ($49.31\%$, $+6.94\text{ pp}$ vs.\ \texttt{Fisher-TopK}, $p=0.0345$). (C--D) At $r=8$ ($K=2.18\mathrm{M}$), quenched \texttt{Fractal-IP} preserves $81.1\%$--$85.0\%$ decimal math (vs.\ \texttt{LoRA} $58.3\%$, \texttt{Fractal-Grad} $1\times 1$ $21.1\%$, $p=0.0226$; \texttt{Fractal-Grad} $16\times 16$ $72.8\%$) and lower \texttt{WikiText-2} PPL than \texttt{LoRA}. Four exploded Fisher bars in (D) are capped at PPL $23.6$ ($\pm$SD omitted; true means printed above dotted guides). Programmatic paired $t$-tests vs.\ matched-rank \texttt{LoRA} mark (D): $^*p<0.05$, $^{**}p<0.01$ (including \texttt{Rand-Sp} $r=1$, $p=0.00334$).}
+    \label{fig:llm}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Complete 19-configuration 3-seed \texttt{Qwen/Qwen2.5-1.5B} results (112 GQA layers; 240-item \texttt{Titan-23} base $0.0\%$; 48-paragraph \texttt{WikiText-2} base PPL $17.27$; 60-item \texttt{MathRet} base $100.0\%$). Values show $\mathrm{mean}\pm\mathrm{std}$ ($\mathrm{ddof}=0$); exploded PPL rows $\ge 10^4$ omit $\pm$SD for compactness. Bold marks column-best within each budget/granularity block across all four metrics.}
+\label{tab:llm}
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Regime ($K$)} & \textbf{Method} & \textbf{Titan-23 (\%)} & \textbf{WikiPPL ($\downarrow$)} & \textbf{MathRet (\%)} & \textbf{erank} \\
+\midrule
+$r=1$ (272k) & Fisher-IP ($f=4.2$) & \textbf{49.3$\pm$2.5} & 743.3$\pm$182.2 & 6.7$\pm$7.2 & 8.9 \\
+$r=1$ (272k) & LoRA ($r=1$) & 48.5$\pm$4.0 & 19.13$\pm$0.12 & 97.8$\pm$0.8 & 1.0 \\
+$r=1$ (272k) & Fisher-TopK & 42.4$\pm$4.3 & $2.1\times 10^4$ & 0.0$\pm$0.0 & 36.0 \\
+$r=1$ (272k) & Fractal-IP ($f=4.2$) & 32.9$\pm$1.5 & \textbf{17.73$\pm$0.17} & \textbf{98.9$\pm$0.8} & 168.3 \\
+$r=1$ (272k) & Random-Sparse & 31.1$\pm$1.2 & 17.94$\pm$0.05 & 98.3$\pm$0.0 & \textbf{902.9} \\
+\midrule
+$r=8$, $1\times 1$ & LoRA ($r=8$) & \textbf{62.1$\pm$1.8} & 21.02$\pm$0.25 & 58.3$\pm$27.3 & 5.7 \\
+$r=8$, $1\times 1$ & Random-Sparse & 60.8$\pm$1.2 & \textbf{19.47$\pm$0.37} & 70.6$\pm$37.0 & \textbf{1197.9} \\
+$r=8$, $1\times 1$ & Fractal-IP ($f=1.0$) & 59.7$\pm$3.4 & 19.93$\pm$0.27 & 71.1$\pm$27.3 & 440.9 \\
+$r=8$, $1\times 1$ & Fractal-IP ($f=4.2$) & 59.0$\pm$0.5 & 19.96$\pm$0.11 & 81.1$\pm$5.5 & 292.0 \\
+$r=8$, $1\times 1$ & Fractal-IP ($f=18.0$) & 58.9$\pm$2.8 & 19.68$\pm$0.55 & 68.3$\pm$25.2 & 482.8 \\
+$r=8$, $1\times 1$ & Fractal-Perm ($f=4.2$) & 57.1$\pm$3.6 & 19.74$\pm$0.11 & \textbf{83.9$\pm$0.8} & 293.0 \\
+$r=8$, $1\times 1$ & Fractal-Grad ($f=4.2$) & 53.5$\pm$2.9 & 20.39$\pm$0.93 & 21.1$\pm$18.5 & 289.3 \\
+$r=8$, $1\times 1$ & Fisher-IP ($f=4.2$) & 51.5$\pm$6.9 & $1.1\times 10^6$ & 0.0$\pm$0.0 & 91.1 \\
+$r=8$, $1\times 1$ & Fisher-IP ($f=1.0$) & 48.6$\pm$4.8 & $5.3\times 10^7$ & 0.0$\pm$0.0 & 120.5 \\
+$r=8$, $1\times 1$ & Fisher-TopK & 43.6$\pm$1.4 & $2.3\times 10^8$ & 0.0$\pm$0.0 & 139.4 \\
+\midrule
+$r=8$, $16^2$ & Fractal-Perm ($f=4.2$) & \textbf{61.9$\pm$3.4} & 20.34$\pm$1.18 & 46.1$\pm$31.0 & 190.5 \\
+$r=8$, $16^2$ & Fractal-IP ($f=4.2$) & 58.5$\pm$2.6 & \textbf{19.59$\pm$0.24} & \textbf{85.0$\pm$12.1} & 201.5 \\
+$r=8$, $16^2$ & Fractal-Grad ($f=4.2$) & 58.5$\pm$2.1 & 19.81$\pm$0.28 & 72.8$\pm$21.7 & 197.1 \\
+$r=8$, $16^2$ & Random-Sparse & 57.5$\pm$0.3 & 19.89$\pm$0.33 & 68.3$\pm$29.1 & \textbf{539.9} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On \texttt{Qwen/Qwen2.5-1.5B} (Table~\ref{tab:llm}, Fig.~\ref{fig:llm}B--D), \texttt{Fisher-IP} leads ultra-sparse plasticity at $r=1$ ($49.31\% \pm 2.46\%$, $+6.94\text{ pp}$ vs.\ \texttt{Fisher-TopK}, $p=0.0345$). At $r=8$, unshielded Fisher masks overwrite high-sensitivity pretrained projections ($0.0\%$ math retention), while dense \texttt{LoRA} drops math retention to $58.3\%$ (PPL $21.02$). Quenched \texttt{Fractal-IP} preserves $81.1\%$ ($1\times 1$) and $85.0\%$ ($16\times 16$) math retention with significantly lower PPL than \texttt{LoRA} ($p=0.0288$ and $p=0.0203$; $p=0.0197$ at $r=1$). Rotating axes via \texttt{Fractal-IP-Grad} ($1\times 1$) lowers math retention from $81.1\%$ to $21.1\%$ ($p=0.0226$), confirming causally that hub concentration drives forgetting.
+
+\subsection{Porous-Media Obstacles, Repulsion \& Perimeter Depinning}
+Across 237 porous/repulsion/depinning/hybrid runs (Fig.~\ref{fig:phase2}), three extensions unify plasticity and retention at exact budget $K$ (with fixed $f=4.2$ on all contrastive adapters):
+\begin{enumerate}
+    \item \textbf{Porous-Media Contrastive Percolation:} Using prior obstacles from 16 plain-English \texttt{WikiText-2} train paragraphs on \texttt{Qwen2.5-1.5B} (\texttt{pretrain} on \texttt{Symbolic}; label-free backbone energy on \texttt{ViT}), \texttt{Contrastive-Fisher-IP} lifts \texttt{Symbolic} sibling retention from $7.0\%$ (\texttt{Fisher-IP}) to $41.16\% \pm 0.73\%$ ($p = 2.3\times 10^{-7}$; $+10.64\text{ pp}$ over \texttt{CFisher-TopK}, $p=0.0002$). On \texttt{ViT-DTD}, accuracy rises from $55.00\%$ (\texttt{Fisher-TopK}) and $59.50\%$ (\texttt{Fisher-IP}) to $65.51\% \pm 0.30\%$ (\texttt{Depin-CFisher-IP}, $p = 2.9\times 10^{-5}$ vs.\ \texttt{TopK}; $+6.01\text{ pp}$, $p = 2.1\times 10^{-5}$ vs.\ \texttt{Fisher-IP}); every other method in Fig.~\ref{fig:phase2}B significantly exceeds \texttt{Fisher-TopK} ($p \le 0.0014$, including \texttt{LoRA} $66.23\%$, $p=4.6\times 10^{-5}$). On \texttt{Qwen2.5-1.5B} ($r=8$), \texttt{Depin-CFisher-IP} raises zero-replay math retention from $0.0\%$ (\texttt{Fisher-IP}) to $95.56\% \pm 2.08\%$ ($p=0.0002$) while \texttt{WikiText-2} PPL falls to $17.79 \pm 0.03$ ($-3.23$ vs.\ \texttt{LoRA}, $p=0.0034$).
+    \item \textbf{Coulomb Repulsion \& Depinning:} Purely gradient-free \texttt{Repulsive-Fractal-IP} ($\gamma=1.8$, $f=18.0$) reaches $53.36\% \pm 1.66\%$ on \texttt{Symbolic}, while adding one-third-epoch live-gradient perimeter depinning (\texttt{Depin-Fractal-IP}, $f=18.0$) reaches $54.32\% \pm 1.68\%$, exceeding static \texttt{Fractal-IP} ($51.37\%$, $p=0.0340$) and directionally exceeding \texttt{Random-Sparse} ($52.81\%$, $p=0.1371$, n.s.).
+    \item \textbf{Hybrid-LoRA-CFisher (1+7):} Splitting $K=2.18\text{M}$ into a rank-1 \texttt{LoRA} branch and rank-7 \texttt{Contrastive-Fisher-IP} matches \texttt{LoRA} on \texttt{Titan-23} ($62.22\%$ vs.\ $62.08\%$, $p=0.9098$), retains $98.89\% \pm 0.79\%$ math ($+40.56\text{ pp}$ vs.\ \texttt{LoRA}, $p=0.1736$, n.s.), and cuts \texttt{WikiText-2} PPL to $18.18 \pm 0.08$ ($p=0.0036$; $16\times 16$: $18.61$, $p=0.0154$). On discrete \texttt{Symbolic} routing, however, the rank-1 \texttt{LoRA} component limits performance ($17.71\%$ acc / $17.38\%$ ret.\ in $1\times 1$; $17.19\%$ / $15.68\%$ in $16\times 16$).
+\end{enumerate}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{fig9_phase2_pareto_breakthrough.pdf}
+    \caption{\textbf{Porous-media obstacles, Coulomb repulsion, and depinning (237 runs).} Mean$\pm$1 SD ($\mathrm{ddof}=0$; $n=5$ in A--B, $n=3$ in C--D; upper error bars in C clipped at $100\%$). (A) \texttt{Symbolic} ($r=8$): \texttt{Contrastive-Fisher-IP} raises sibling retention to $41.2\%$ ($p=2.3\times 10^{-7}$), while \texttt{Hybrid-LoRA-CFisher} sits near \texttt{LoRA}. (B) \texttt{ViT-DTD}: programmatic paired $t$-tests vs.\ \texttt{Fisher-TopK} star every bar ($^{**}p<0.01$, $^{***}p<10^{-3}$; \texttt{Depin-CFisher-IP} $+10.5\text{ pp}$, $p=2.9\times 10^{-5}$; $+6.0\text{ pp}$ vs.\ \texttt{Fisher-IP}, $p=2.1\times 10^{-5}$). (C--D) \texttt{Qwen2.5-1.5B} ($r=8$): sparse-only \texttt{Depin-CFisher-IP} and \texttt{Hybrid-LoRA-CFisher} outperform \texttt{LoRA} on retention and PPL (C omits \texttt{CFisher-IP} and \texttt{Repuls-IP} for visual clarity; both appear in D). Programmatic paired $t$-tests vs.\ \texttt{LoRA} mark (D): $^*p<0.05$, $^{**}p<0.01$.}
+    \label{fig:phase2}
+\end{figure}
+
+\subsection{Triton BSR Kernels, 1.5B Continual Merging \& 4-Bit NF4}
+Figure~\ref{fig:phase3} and Table~\ref{tab:systems} summarize fused Triton kernel benchmarks and 4-stage sequential continual merging on \texttt{Qwen2.5-1.5B} (\texttt{T1\_SQL} $\to$ \texttt{T4\_Titan}; 128 runs = 96 merge stages + 32 LR-calibration fits; 32-paragraph \texttt{WikiText-2} base PPL $16.64$).
+\begin{enumerate}
+    \item \textbf{Single-Layer Speedups vs.\ End-to-End Wall-Clock Time:} Table~\ref{tab:systems} separates isolated Triton layer latency from full 7B continual training. On \texttt{Qwen2.5-7B} shapes (\texttt{bf16}, $r=8$, $N_{\mathrm{tok}}=1{,}024$), pure-sparse \texttt{BSR-16} cuts single-layer latency by $21\%$--$32\%$ and peak workspace VRAM (video RAM) by $40\%$--$43\%$ vs.\ \texttt{LoRA} (standalone \texttt{BSR-8}: $19\%$--$26\%$ faster vs.\ same-session \texttt{LoRA}), while \texttt{HybridBSRLoRALinear} matches \texttt{LoRA} speed. Conversely, full 7B continual trajectories run $4\%$--$43\%$ slower wall-clock than \texttt{LoRA} because frozen dense General Matrix Multiplications (GEMMs), attention, two-pass anchor+task tile-Fisher sweeps, and midpoint depinning dominate end-to-end runtime.
+    \item \textbf{4-Stage \texttt{bf16} Merging ($K=9.23\text{M}$/stage, zero replay):} \texttt{Hybrid-LoRA-CFisher} reaches $61.46\% \pm 1.21\%$, surpassing \texttt{LoRA} ($47.29\% \pm 0.90\%$, $+14.17\text{ pp}$, $p=0.0013$) and \texttt{RoSA-Hybrid} ($34.06\% \pm 4.66\%$, $+27.40\text{ pp}$, $p=0.0123$). Sparse-only \texttt{Depin-CFisher-IP} attains $55.00\% \pm 0.92\%$ with $-0.97 \pm 0.39\text{ pp}$ \texttt{BWT} ($11\times$ less forgetting than \texttt{LoRA}'s $-10.83 \pm 2.38\text{ pp}$), $100\%$ \texttt{MathRet}, and $16.98$ \texttt{WikiText-2} PPL.
+    \item \textbf{In-Place 4-Bit \texttt{NF4} Merging~\citep{Dettmers2023QLoRA}:} Re-quantizing directly back to 4-bit nibbles pins dense \texttt{LoRA($r=8$)} and \texttt{RoSA} at $0.00\% \pm 0.00\%$ because sub-LSB (least significant bit) dense updates round back to $W_0$. Sparse $16\times 16$ percolation concentrates update energy above the quantization step, yielding $34.48\% \pm 2.80\%$ (\texttt{Hybrid-LoRA-CFisher}, $p=0.0033$ vs.\ \texttt{LoRA}, $80.8\%$ SQL retained) and $32.81\% \pm 7.02\%$ (sparse-only \texttt{Depin-CFisher-IP}, $71.7\%$ SQL retained). Two caveats apply: Stage-1 \texttt{NF4} LR calibration scored unmerged adapters, and 1D row-major \texttt{blocksize=64} \texttt{NF4} shares absmax scales across 4 horizontal $16\times 16$ tiles.
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption{Isolated single-layer Triton kernel benchmarks (\texttt{bf16}, $r=8$, $N_{\mathrm{tok}}=1{,}024$, RTX 4080 SUPER) and end-to-end 3-seed mean 7B continual wall-clock runtimes (minutes, incl.\ frozen GEMMs, attention, 2-pass tile-Fisher sweeps, midpoint depinning, and evaluation). \texttt{BSR-16}/\texttt{Hybrid} timings are persisted in \texttt{triton\_speed\_bench.json} (30 timed iters after 10 warmup); \texttt{BSR-8} timings are from standalone RTX 4080S microbenchmarking. $^\dagger$8-stage \texttt{LoRA} seed~0 ran in $62.3\text{ min}$ (seeds~1--2 mean $43.4\text{ min}$).}
+\label{tab:systems}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrrr|lrr@{}}
+\toprule
+\multicolumn{5}{c|}{\textbf{Single-Layer Latency \& Workspace (\texttt{Qwen2.5-7B} Shapes)}} & \multicolumn{3}{c}{\textbf{End-to-End 7B Trajectory Time (min)}} \\
+\cmidrule(r){1-5}\cmidrule(l){6-8}
+\textbf{Kernel (Shape)} & \textbf{ms} & \textbf{vs.\ LoRA} & \textbf{VRAM} & \textbf{vs.\ LoRA} & \textbf{Track (GPU) / Method} & \textbf{Mean$\pm$SD} & \textbf{vs.\ LoRA} \\
+\midrule
+\texttt{LoRA} ($3584^2$) & 0.812 & 1.00$\times$ & 49.0 MB & ref. & 4-Stg L4: \texttt{LoRA} & 27.8$\pm$0.1 & ref. \\
+\texttt{BSR-16} ($3584^2$) & \textbf{0.643} & 0.79$\times$ & \textbf{29.3 MB} & $-$40.2\% & 4-Stg L4: \texttt{Depin-CF} $16^2$ & 29.0$\pm$0.4 & +4\% \\
+\texttt{Hybrid-16} ($3584^2$) & 0.815 & 1.00$\times$ & 56.2 MB & +14.6\% & 4-Stg L4: \texttt{Depin-CF} $8^2$ & 39.8$\pm$0.4 & +43\% \\
+\texttt{BSR-8} ($3584^2$) & 0.695 & 0.81$\times$ & --- & --- & 8-Stg 4080S: \texttt{LoRA}$^\dagger$ & 49.7$\pm$8.9 & ref. \\
+\texttt{LoRA} (18944$\times$3584) & 4.622 & 1.00$\times$ & 200.0 MB & ref. & 8-Stg 4080S: \texttt{Vein} $8^2$ & 56.4$\pm$0.7 & +14\% \\
+\texttt{Scatter} (18944$\times$3584) & 4.536 & 0.98$\times$ & 313.1 MB & +56.5\% & 8-Stg 4080S: \texttt{Global} $8^2$ & 57.9$\pm$1.4 & +16\% \\
+\texttt{BSR-16} (18944$\times$3584) & \textbf{3.166} & 0.69$\times$ & \textbf{114.0 MB} & $-$43.0\% & Mistral 4080S: \texttt{LoRA} & 45.1$\pm$2.2 & ref. \\
+\texttt{Hybrid-16} (18944$\times$3584) & 4.594 & 0.99$\times$ & 238.0 MB & +19.0\% & Mistral 4080S: \texttt{Depin-CF} $16^2$ & 54.5$\pm$7.0 & +21\% \\
+\texttt{BSR-8} (18944$\times$3584) & 3.432 & 0.74$\times$ & --- & --- & Mistral 4080S: \texttt{Depin-CF} $8^2$ & 58.5$\pm$0.7 & +30\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{fig10_phase3_triton_and_continual.pdf}
+    \caption{\textbf{Fused Triton \texttt{BSR-16} scaling and 4-stage \texttt{Qwen2.5-1.5B} continual merging (128 runs: 96 merge stages + 32 LR-calibration fits).} (A) Single-layer latency and peak workspace VRAM on \texttt{Qwen2.5-7B} MLP shape ($18944\times 3584$, RTX 4080S, \texttt{bf16}, $r=8$, $N_{\mathrm{tok}}=1{,}024$). (B--D) Mean$\pm$1 SD ($\mathrm{ddof}=0$, $n=3$ seeds). (B) Stage-1 SQL retention across 4 zero-replay merges (\texttt{Depin-CFisher-IP} and \texttt{Hybrid-LoRA-CFisher} overlap near $99\%$--$100\%$). (C) Final 4-domain accuracy in \texttt{bf16} and in-place 4-bit \texttt{NF4}. (D) Final merged accuracy vs.\ \texttt{BWT} (base PPL $16.64$).}
+    \label{fig:phase3}
+\end{figure}
+
+\subsection{7.61B Scale-Up on \texttt{Qwen/Qwen2.5-7B} (4-Stage Continual Merging)}
+Scaling to 196 projections on \texttt{Qwen/Qwen2.5-7B} (adapted denominator $6{,}525{,}288{,}448$; exact $K=20{,}185{,}088$/stage, $0.31\%$; 112 runs = 84 merge stages + 28 LR fits; Table~\ref{tab:qwen7b}, Fig.~\ref{fig:qwen7b}) reflects the joint effect of the geometric block-spanning transition (Eq.~\eqref{eq:bcrit}) and anchor-safe LR calibration (ASLR). At sub-critical $16\times 16$ ($\eta_{\mathrm{rect}}=0.571$--$0.595$, non-ASLR), \texttt{Depin-CFisher-IP} prevents \texttt{RoSA} collapse ($66.77\%$ vs.\ $19.27\%$, $p=0.0042$) and ties \texttt{LoRA} ($69.27\%$, $p=0.3727$), though trailing on \texttt{GSM8K} ($63.33\%$ vs.\ $77.67\%$).
+
+Crossing into super-critical $8\times 8$ (\texttt{BSR-8}, $\eta=1.14$--$2.00$) with ASLR propels \texttt{Depin-CFisher-IP ($8\times 8$)} to the lead on \texttt{AvgAcc$_4$}, \texttt{BWT}, \texttt{MMLU}, and \texttt{GSM8K} (tied on \texttt{SQL}). It achieves $73.23\% \pm 0.64\%$ 4-domain accuracy ($+3.96\text{ pp}$ vs.\ \texttt{LoRA}, $p=0.0323$; $+11.15\text{ pp}$ vs.\ matched \texttt{RoSA-Hybrid $8\times 8$}, $p=0.0363$), $-0.14 \pm 1.09\text{ pp}$ \texttt{BWT} ($100.0\%$ SQL and Tool API retained), $65.50\% \pm 0.41\%$ \texttt{MMLU} ($0.00\text{ pp}$ loss vs.\ base; $+2.33\text{ pp}$ vs.\ \texttt{RoSA $8\times 8$}, $p=0.0339$), and $78.00\% \pm 2.16\%$ \texttt{GSM8K} (post-merge 4-shot \texttt{GSM8K} climbs $+3$ to $+7\text{ pp}$ above frozen base across Tables~\ref{tab:qwen7b}--\ref{tab:h11}, consistent with CoT format transfer from \texttt{T4\_Titan}). Its \texttt{WikiText-2} PPL reaches $10.60 \pm 0.01$ ($p=0.0079$ vs.\ \texttt{LoRA}; $p=0.0037$ vs.\ \texttt{RoSA $8\times 8$}), while \texttt{Hybrid-LoRA-CF ($8^2$)} achieves the lowest \texttt{WikiPPL} ($10.52 \pm 0.01$, tied at $100.0\%$ \texttt{SQL}) and \texttt{Hybrid-LoRA-CF ($16^2$)} attains the highest \texttt{Diag} ($75.00\% \pm 5.64\%$). In this initial $r=8$ track, \texttt{LoRA ($r=8$)} and $16\times 16$ variants used non-ASLR val-NLL calibration (\texttt{LoRA} scored $\mathrm{Acc}_{\mathrm{val}}=0.50$ at $10^{-4}$ vs.\ $1.00$ with lowest $\mathcal{L}_{\mathrm{val}}$ at $3\times 10^{-4}$; $\mathcal{L}_{\mathrm{anchor}}$ was not logged on that entry). Section~\ref{sec:5octave} and Section~\ref{sec:mistral} disentangle tile size from ASLR using matched-ASLR controls.
+
+\begin{table}[!htbp]
+\centering
+\caption{3-seed \texttt{Qwen/Qwen2.5-7B} (\texttt{bf16}, 196 projections, exact $K=20{,}185{,}088$/stage, $0.31\%$) 4-stage zero-replay merging ($\mathrm{mean}\pm\mathrm{std}$, $\mathrm{ddof}=0$). $^*$ASLR calibration. NVIDIA L4 frozen base: $65.50\%$ \texttt{MMLU}, $75.00\%$ \texttt{GSM8K}, $10.32$ \texttt{WikiText-2} PPL.}
+\label{tab:qwen7b}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{Method (Tile)} & \textbf{LR} & \textbf{AvgAcc$_4$} & \textbf{Diag} & \textbf{BWT ($\uparrow$)} & \textbf{SQL} & \textbf{MMLU} & \textbf{GSM8K} & \textbf{WikiPPL} \\
+\midrule
+Depin-CFisher-IP ($8^2$) & $1\times 10^{-3*}$ & \textbf{73.23$\pm$0.64} & 73.33$\pm$1.06 & \textbf{$-$0.14$\pm$1.09} & \textbf{100.0$\pm$0.0} & \textbf{65.50$\pm$0.41} & \textbf{78.00$\pm$2.16} & 10.60$\pm$0.01 \\
+LoRA ($r=8$) & $3\times 10^{-4}$ & 69.27$\pm$1.47 & 70.73$\pm$2.17 & $-$1.94$\pm$1.61 & 98.3$\pm$1.6 & 64.50$\pm$0.41 & 77.67$\pm$0.94 & 11.08$\pm$0.06 \\
+Depin-CFisher-IP ($16^2$) & $3\times 10^{-3}$ & 66.77$\pm$2.81 & 73.23$\pm$1.74 & $-$8.61$\pm$1.61 & 91.2$\pm$1.8 & 61.67$\pm$1.18 & 63.33$\pm$2.87 & 11.82$\pm$0.06 \\
+Hybrid-LoRA-CF ($8^2$) & $3\times 10^{-4*}$ & 66.35$\pm$1.21 & 67.50$\pm$0.26 & $-$1.53$\pm$1.29 & \textbf{100.0$\pm$0.0} & 64.83$\pm$0.62 & 76.67$\pm$0.47 & \textbf{10.52$\pm$0.01} \\
+RoSA-Hybrid ($8^2$) & $1\times 10^{-4*}$ & 62.08$\pm$3.72 & 71.56$\pm$1.35 & $-$12.64$\pm$4.44 & 88.3$\pm$5.6 & 63.17$\pm$0.47 & 77.67$\pm$2.49 & 16.57$\pm$0.51 \\
+Hybrid-LoRA-CF ($16^2$) & $3\times 10^{-3}$ & 42.81$\pm$7.81 & \textbf{75.00$\pm$5.64} & $-$42.92$\pm$17.04 & 11.2$\pm$14.2 & 58.50$\pm$1.08 & 34.67$\pm$6.65 & 13.09$\pm$0.18 \\
+RoSA-Hybrid ($16^2$)~\citep{Nikdan2024RoSA} & $1\times 10^{-3}$ & 19.27$\pm$1.88 & 71.35$\pm$3.74 & $-$69.44$\pm$2.55 & 0.0$\pm$0.0 & 50.83$\pm$0.24 & 22.00$\pm$4.97 & 39.21$\pm$5.92 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{fig11_qwen7b_public_continual.pdf}
+    \caption{\textbf{\texttt{Qwen/Qwen2.5-7B} 4-stage continual merging and public retention (112 runs: 84 merge stages + 28 LR-calibration fits; mean$\pm$1 SD, $\mathrm{ddof}=0$, $n=3$ seeds; $^*$ASLR).} (A) Final 4-domain accuracy. (B) Stage-1 SQL retention across 4 merges (top legend applies to B and D). (C) Post-4-merge 5-shot \texttt{MMLU} and 4-shot \texttt{GSM8K} vs.\ NVIDIA L4 frozen base. (D) Final accuracy vs.\ \texttt{BWT}.}
+    \label{fig:qwen7b}
+\end{figure}
+
+\subsection{5-Octave Budget Scaling and Joint Coverage--ASLR Shift}\label{sec:5octave}
+Extending \texttt{Qwen2.5-7B} across $r \in \{2, 4, 8, 16, 32\}$ (144 new scaling runs = 108 stages + 36 LR fits; 192 total plotted runs including $r=8$ from Fig.~\ref{fig:qwen7b}; $K = 5.05\mathrm{M}$--$80.74\mathrm{M}$/stage, $0.077\%$--$1.237\%$ of the $6.53\mathrm{B}$ adapted parameters; Table~\ref{tab:h10}, Fig.~\ref{fig:h10}) establishes two scaling laws:
+\begin{enumerate}
+    \item \textbf{Scale-Invariant Perplexity Shielding:} \texttt{Depin-CFisher-IP ($8\times 8$)} exceeds \texttt{LoRA} in mean 4-domain accuracy across all five octaves ($+2.29$ to $+8.02\text{ pp}$; $2/5$ uncorrected $p < 0.05$: $p=0.0323$ at $r=8$, $p=0.0334$ at $r=32$; $p=0.0533$ at $r=4$, $p=0.1407$ at $r=16$, $p=0.2965$ at $r=2$, and $p=0.2642$ for $16\times 16$ vs.\ \texttt{LoRA} at $r=16$), as well as \texttt{MMLU} and \texttt{GSM8K}, and achieves significantly lower \texttt{WikiText-2} PPL at every rank ($p \le 0.0135$; Holm--Bonferroni max adjusted $p=0.0245$). Its PPL drift stays flat ($+0.07$ to $+0.28$), whereas \texttt{LoRA} drift tracks step size primarily---spiking to $+1.58$ under $\mathrm{lr}=10^{-3}$ ($r=2$) and falling to $+0.65$ when ASLR lowers $\mathrm{lr}$ to $10^{-4}$ ($r=32$)---while growing monotonically with rank ($+0.50 \to +0.76 \to +1.28$ across $r \in \{4, 8, 16\}$) at fixed $\mathrm{lr}=3\times 10^{-4}$. Half-budget $r=4$ \texttt{Depin-CFisher-IP} ($71.15\%$) directionally exceeds double-budget $r=8$ \texttt{LoRA} ($69.27\%$, $p=0.3025$, n.s.). At $r=32$, \texttt{LoRA} retains slightly higher \texttt{BWT} ($-1.11$ vs.\ $-2.64\text{ pp}$).
+    \item \textbf{Joint Effect of Super-Critical Tile Coverage and ASLR:} Scaling $16\times 16$ from $r=8$ ($\eta_{\mathrm{rect}}=0.571$--$0.595$, non-ASLR) to $r=16$ ($\eta_{\mathrm{rect}}=1.143$--$1.190$, ASLR) shifts \texttt{BWT} ($-8.61 \to -1.53\text{ pp}$, $p=0.0080$), \texttt{MMLU} ($61.67\% \to 65.00\%$, $p=0.0310$), \texttt{GSM8K} ($63.33\% \to 78.67\%$, $p=0.0224$), and PPL ($11.82 \to 10.46$, $p=0.0019$), matching $r=16$ \texttt{BSR-8} ($73.33\%$ vs.\ $73.23\%$, $p=0.9207$). Notably, $(r=4, B=8)$ on \texttt{Qwen2.5-7B} ($\eta_{\mathrm{rect}}=0.571$--$0.595$) and $16\times 16$ on \texttt{Mistral-7B-v0.3} ($\eta_{\mathrm{rect}}=0.625$--$0.643$, Section~\ref{sec:mistral}) also avoid collapse under matched ASLR, demonstrating that anchor-safe calibration and super-critical tile geometry jointly stabilize continual merging. The global knee falls at $r=2$ ($0.077\%$), where \texttt{LoRA} forgets sharply (\texttt{BWT} $-11.25\text{ pp}$, \texttt{GSM8K} $53.33\%$).
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption{3-seed 5-octave \texttt{Qwen/Qwen2.5-7B} (\texttt{bf16}) scaling across $r \in \{2,4,8,16,32\}$ ($0.08\%$--$1.24\%$ of $6.53\mathrm{B}$ adapted parameters; $\mathrm{mean}\pm\mathrm{std}$, $\mathrm{ddof}=0$). $^*$ASLR calibration. NVIDIA L4 frozen base: $65.50\%$ \texttt{MMLU}, $75.00\%$ \texttt{GSM8K}, $10.32$ \texttt{WikiText-2} PPL.}
+\label{tab:h10}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+\textbf{Rank ($K$)} & \textbf{Method (Tile)} & \textbf{LR} & \textbf{AvgAcc$_4$} & \textbf{BWT ($\uparrow$)} & \textbf{MMLU} & \textbf{GSM8K} & \textbf{WikiPPL ($p$ vs.\ LoRA)} \\
+\midrule
+$r=2$ (5.05M) & LoRA ($r=2$) & $1\times 10^{-3*}$ & 63.33$\pm$2.80 & $-$11.25$\pm$2.07 & 63.83$\pm$1.25 & 53.33$\pm$11.09 & 11.90$\pm$0.11 \\
+$r=2$ (5.05M) & Depin-CFisher-IP ($8^2$) & $1\times 10^{-3*}$ & \textbf{65.62$\pm$1.11} & \textbf{$-$1.67$\pm$1.23} & \textbf{64.67$\pm$1.25} & \textbf{77.00$\pm$3.27} & \textbf{10.46$\pm$0.04} (0.0017) \\
+$r=4$ (10.09M) & LoRA ($r=4$) & $3\times 10^{-4*}$ & 63.12$\pm$0.68 & $-$1.67$\pm$0.90 & 64.83$\pm$0.24 & 75.67$\pm$0.94 & 10.82$\pm$0.02 \\
+$r=4$ (10.09M) & Depin-CFisher-IP ($8^2$) & $1\times 10^{-3*}$ & \textbf{71.15$\pm$2.56} & \textbf{$-$1.25$\pm$1.56} & \textbf{65.33$\pm$1.03} & \textbf{77.00$\pm$2.94} & \textbf{10.52$\pm$0.03} (0.0003) \\
+$r=8$ (20.19M) & LoRA ($r=8$) & $3\times 10^{-4}$ & 69.27$\pm$1.47 & $-$1.94$\pm$1.61 & 64.50$\pm$0.41 & 77.67$\pm$0.94 & 11.08$\pm$0.06 \\
+$r=8$ (20.19M) & Depin-CFisher-IP ($16^2$) & $3\times 10^{-3}$ & 66.77$\pm$2.81 & $-$8.61$\pm$1.61 & 61.67$\pm$1.18 & 63.33$\pm$2.87 & 11.82$\pm$0.06 \\
+$r=8$ (20.19M) & Depin-CFisher-IP ($8^2$) & $1\times 10^{-3*}$ & \textbf{73.23$\pm$0.64} & \textbf{$-$0.14$\pm$1.09} & \textbf{65.50$\pm$0.41} & \textbf{78.00$\pm$2.16} & \textbf{10.60$\pm$0.01} (0.0079) \\
+$r=16$ (40.37M) & LoRA ($r=16$) & $3\times 10^{-4*}$ & 69.58$\pm$1.81 & $-$4.17$\pm$0.90 & 64.17$\pm$0.85 & 73.33$\pm$2.36 & 11.61$\pm$0.20 \\
+$r=16$ (40.37M) & Depin-CFisher-IP ($16^2$) & $3\times 10^{-4*}$ & \textbf{73.33$\pm$3.40} & $-$1.53$\pm$0.71 & 65.00$\pm$0.41 & \textbf{78.67$\pm$0.47} & 10.46$\pm$0.02 (0.0123) \\
+$r=16$ (40.37M) & Depin-CFisher-IP ($8^2$) & $3\times 10^{-4*}$ & 73.23$\pm$2.23 & \textbf{$-$1.11$\pm$0.52} & \textbf{65.33$\pm$0.85} & 75.33$\pm$0.47 & \textbf{10.43$\pm$0.01} (0.0135) \\
+$r=32$ (80.74M) & LoRA ($r=32$) & $1\times 10^{-4*}$ & 65.42$\pm$0.90 & \textbf{$-$1.11$\pm$0.39} & 64.67$\pm$0.62 & 74.67$\pm$1.70 & 10.97$\pm$0.05 \\
+$r=32$ (80.74M) & Depin-CFisher-IP ($8^2$) & $1\times 10^{-4*}$ & \textbf{70.42$\pm$0.64} & $-$2.64$\pm$0.71 & \textbf{64.83$\pm$0.24} & \textbf{76.00$\pm$0.82} & \textbf{10.39$\pm$0.01} (0.0048) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{fig12_5octave_7b_scaling.pdf}
+    \caption{\textbf{5-octave \texttt{Qwen/Qwen2.5-7B} scaling and joint coverage--ASLR shift (144 new scaling runs; 192 total plotted runs including $r=8$ from Fig.~\ref{fig:qwen7b}; mean$\pm$1 SD, $\mathrm{ddof}=0$, $n=3$ seeds).} (A) Final 4-domain accuracy ($r=4$ \texttt{Depin-CFisher-IP} vs.\ $r=8$ \texttt{LoRA}: $p=0.30$ n.s.). (B) Backward transfer showing the $r=2$ \texttt{LoRA} knee and the $16\times 16$ shift from $r=8^\dagger$ to $r=16^*$ ($p=0.0080$). (C) Scale-invariant \texttt{WikiText-2} PPL shielding ($p \le 0.0135$ at all 5 octaves). (D) Full 5-octave public \texttt{MMLU} and \texttt{GSM8K} curves with distinct triangle (\texttt{GSM8K}) and diamond (\texttt{MMLU}) $16\times 16$ markers (open: $r=8^\dagger$, filled: $r=16^*$). $^*$ASLR; $^\dagger$non-ASLR.}
+    \label{fig:h10}
+\end{figure}
+\FloatBarrier
+
+\subsection{8-Stage Lifelong Continual Merging \& Invaded-Channel Vein Sealing}
+Across 8 sequential enterprise domains (\texttt{T1\_SQL}--\texttt{T8\_PromQL\_Telemetry}; 12 trajectories = 96 merge stages on RTX 4080 SUPER; exact $K=20{,}185{,}088$/stage; Table~\ref{tab:h11}, Fig.~\ref{fig:h11}), both porous IP variants strongly outperform \texttt{LoRA} and \texttt{RoSA-Hybrid ($8\times 8$)}. \texttt{Depin-CFisher-IP Global ($8\times 8$)} reaches $55.94\% \pm 1.47\%$ ($+17.97\text{ pp}$ vs.\ \texttt{LoRA}, $p=0.0021$; $+19.95\text{ pp}$ vs.\ \texttt{RoSA}, $p=0.0272$), \texttt{BWT} $-29.70 \pm 1.90\text{ pp}$, \texttt{MMLU} $65.00\% \pm 1.22\%$, \texttt{GSM8K} $80.00\% \pm 2.94\%$, and \texttt{WikiPPL} $10.62 \pm 0.03$ ($p=0.0104$ vs.\ \texttt{LoRA}; $p=0.0053$ vs.\ \texttt{RoSA}).
+
+Invaded-channel mineral precipitation (\texttt{Depin-CFisher-IP Vein}, sealing post-depinning active tiles to $R=0.98$ with hard-zero cumulative vein mask $V^{(t-1)}$; cumulative disjoint coverage across 8 stages $= 8 \times 20{,}185{,}088 / 6{,}525{,}288{,}448 = 2.47\%$) enforces exact $0.00\%$ cross-stage tile collision ($p=0.00053$ vs.\ \texttt{Global} $3.52\%$; $p=4.21\times 10^{-6}$ vs.\ \texttt{RoSA} $50.63\%$), reaching $54.27\% \pm 2.11\%$ ($+16.30\text{ pp}$ vs.\ \texttt{LoRA}, $p=0.0145$). Comparing \texttt{Vein} vs.\ \texttt{Global} directly, the two tie statistically on 8-domain accuracy ($p=0.4787$), \texttt{BWT} ($p=0.4001$), \texttt{Diag} ($p=0.3774$), \texttt{WikiPPL} ($p=0.6943$), and \texttt{GSM8K} ($p=0.2697$), while \texttt{Global} holds a small \texttt{MMLU} edge ($65.00\%$ vs.\ $63.50\%$, $p=0.0351$). Strict disjointness eliminates direct parameter overwriting, whereas global Fisher shielding additionally dampens indirect activation-space interference.
+
+\begin{table}[!htbp]
+\centering
+\caption{3-seed 8-stage \texttt{Qwen/Qwen2.5-7B} (\texttt{bf16}, 196 \texttt{BSR-8} layers, $K=20.19\mathrm{M}$/stage, $0.31\%$; cumulative disjoint 8-stage vein coverage $= 2.47\%$; $\mathrm{mean}\pm\mathrm{std}$, $\mathrm{ddof}=0$). $^*$Reuses ASLR-calibrated 7B LRs. RTX 4080 SUPER base: $64.00\%$ \texttt{MMLU}, $73.00\%$ \texttt{GSM8K}, $10.32$ PPL ($10.315$ vs.\ L4 $10.321$; \texttt{bf16} Scaled Dot-Product Attention [SDPA] differences flip $3/200$ \texttt{MMLU} and $2/100$ \texttt{GSM8K} items vs.\ Table~\ref{tab:qwen7b}). All variants retain $100.0\%$ \texttt{MathRet}.}
+\label{tab:h11}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{Variant (\texttt{BSR-8})} & \textbf{LR} & \textbf{AvgAcc$_8$} & \textbf{Diag} & \textbf{BWT ($\uparrow$)} & \textbf{MeanColl} & \textbf{MMLU} & \textbf{GSM8K} & \textbf{WikiPPL} \\
+\midrule
+LoRA ($r=8$) & $3\times 10^{-4}$ & 37.97$\pm$0.78 & 75.26$\pm$1.95 & $-$42.62$\pm$1.71 & n/a & 63.17$\pm$0.47 & 79.33$\pm$0.94 & 11.04$\pm$0.04 \\
+RoSA-Hybrid ($8^2$) & $1\times 10^{-4*}$ & 35.99$\pm$4.81 & 81.98$\pm$2.11 & $-$52.56$\pm$5.69 & 50.63$\pm$0.15 & 62.67$\pm$0.62 & 79.00$\pm$1.63 & 18.10$\pm$0.75 \\
+Depin-CFisher-IP Global & $1\times 10^{-3*}$ & \textbf{55.94$\pm$1.47} & 81.93$\pm$1.09 & \textbf{$-$29.70$\pm$1.90} & 3.52$\pm$0.11 & \textbf{65.00$\pm$1.22} & \textbf{80.00$\pm$2.94} & \textbf{10.62$\pm$0.03} \\
+Depin-CFisher-IP Vein & $1\times 10^{-3*}$ & 54.27$\pm$2.11 & \textbf{82.45$\pm$1.07} & $-$32.20$\pm$3.46 & \textbf{0.00$\pm$0.00} & 63.50$\pm$1.08 & 76.00$\pm$3.56 & 10.64$\pm$0.06 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{fig13_8stage_lifelong_vein.pdf}
+    \caption{\textbf{8-stage \texttt{Qwen/Qwen2.5-7B} lifelong merging and vein sealing (96 stages, mean$\pm$1 SD, $\mathrm{ddof}=0$, $n=3$ seeds, RTX 4080 SUPER base $64.0\%$ \texttt{MMLU} / $73.0\%$ \texttt{GSM8K}).} (A) Seen-domain accuracy across $T_1 \to T_8$. (B) Cross-stage active tile overlap (\texttt{Vein} enforces exact $0.00\%$ via hard-zero $V^{(t-1)}$; legend lists $T_2$--$T_8$ means). (C) \texttt{WikiText-2} PPL drift with linear zoom inset ($10.2$--$11.35$). (D) Final accuracy vs.\ \texttt{BWT} (\texttt{Vein} vs.\ \texttt{Global}: $p=0.48$ on \texttt{AvgAcc}, $p=0.035$ on \texttt{MMLU}).}
+    \label{fig:h11}
+\end{figure}
+\FloatBarrier
+
+\subsection{Out-of-Sample 7.25B Generalization (\texttt{Mistral-7B-v0.3})}\label{sec:mistral}
+We evaluate an independent 7.25B lineage (\texttt{mistralai/\allowbreak Mistral-7B-\allowbreak v0.3}~\citep{Jiang2023Mistral}: 32 layers, $d=4096$, $d_{\mathrm{kv}}=1024$, $d_{\mathrm{ff}}=14336$, 32{,}768-token vocabulary, 224 projections, exact $K=20{,}971{,}520$/stage, $0.30\%$; 64 runs = 48 stages + 16 ASLR fits on RTX 4080 SUPER; Table~\ref{tab:h12}, Fig.~\ref{fig:h12}). All four methods calibrate via ASLR to $1\times 10^{-4}$. Mistral's SentencePiece tokenizer expands 12/48 validation and 13/80 test \texttt{T1\_SQL} targets beyond the 112-token decode cap, setting a uniform $75.00\%$ val / $83.75\%$ test ceiling across all methods (pairwise deltas are unaffected).
+
+Both porous IP granularities beat \texttt{LoRA ($r=8$)} on 3/3 seeds: \texttt{Depin-CFisher-IP ($8\times 8$)} reaches $56.04\% \pm 0.53\%$ ($+6.98\text{ pp}$ vs.\ \texttt{LoRA}, $p=0.0165$; $+46.67\text{ pp}$ vs.\ \texttt{RoSA}, $p=0.00048$), retains Stage-1 SQL at $83.75\% \to 83.75\%$ ($0.00\text{ pp}$ loss), and reaches \texttt{WikiPPL} $11.86 \pm 0.01$ ($p=0.0103$ vs.\ \texttt{LoRA} $12.08 \pm 0.04$). \texttt{Depin-CFisher-IP ($16\times 16$)} reaches $55.10\% \pm 0.82\%$ ($+6.04\text{ pp}$ vs.\ \texttt{LoRA}, $p=0.0038$), $83.75\% \to 83.75\%$ SQL retention, \texttt{GSM8K} $32.33\% \pm 1.70\%$ ($p=0.0494$ vs.\ \texttt{LoRA}), and \texttt{WikiPPL} $11.86 \pm 0.02$ ($p=0.0060$ vs.\ \texttt{LoRA}). Conversely, unshielded \texttt{RoSA-Hybrid ($8\times 8$)} collapses on all seeds ($9.38\%$, SQL $83.75\% \to 0.00\%$, \texttt{WikiPPL} $808.55 \pm 372.74$). \texttt{LoRA} drops Stage-1 SQL from $83.75\%$ to $82.92\%$ ($-0.83\text{ pp}$) while retaining a small \texttt{MMLU} advantage ($56.33\%$ vs.\ $53.83\%$--$54.17\%$, $p \le 0.0390$) and tied \texttt{BWT} ($-1.11$ vs.\ $-1.25\text{ pp}$). Under matched ASLR and wider GQA heads ($B_{\mathrm{crit}}=10.00$--$10.29$), $16\times 16$ does not collapse ($p=0.2863$ vs.\ $8\times 8$).
+
+\begin{table}[!htbp]
+\centering
+\caption{3-seed out-of-sample 4-stage \texttt{mistralai/Mistral-7B-v0.3} (\texttt{bf16}, 224 layers, $K=20.97\mathrm{M}$/stage, $0.30\%$; all ASLR $\mathrm{lr}=1\times 10^{-4*}$; $\mathrm{mean}\pm\mathrm{std}$, $\mathrm{ddof}=0$). Uniform \texttt{T1\_SQL} 112-token decode cap $= 83.75\%$ test. RTX 4080 SUPER base: $54.50\%$ \texttt{MMLU}, $35.00\%$ \texttt{GSM8K}, $100.0\%$ \texttt{MathRet}, $11.85$ PPL.}
+\label{tab:h12}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{Method (Tile)} & \textbf{LR} & \textbf{AvgAcc$_4$} & \textbf{Diag} & \textbf{BWT ($\uparrow$)} & \textbf{MMLU} & \textbf{GSM8K} & \textbf{MathRet} & \textbf{WikiPPL} \\
+\midrule
+Depin-CFisher-IP ($8^2$) & $1\times 10^{-4*}$ & \textbf{56.04$\pm$0.53} & 56.98$\pm$0.15 & $-$1.25$\pm$0.90 & 53.83$\pm$0.94 & 29.33$\pm$2.49 & \textbf{99.63$\pm$0.52} & \textbf{11.86$\pm$0.01} \\
+Depin-CFisher-IP ($16^2$) & $1\times 10^{-4*}$ & 55.10$\pm$0.82 & 55.73$\pm$1.06 & \textbf{$-$0.83$\pm$0.34} & 54.17$\pm$0.85 & \textbf{32.33$\pm$1.70} & 99.26$\pm$0.52 & \textbf{11.86$\pm$0.02} \\
+LoRA ($r=8$) & $1\times 10^{-4*}$ & 49.06$\pm$1.33 & 49.90$\pm$0.78 & $-$1.11$\pm$0.86 & \textbf{56.33$\pm$0.24} & 27.33$\pm$0.47 & 99.26$\pm$0.52 & 12.08$\pm$0.04 \\
+RoSA-Hybrid ($8^2$) & $1\times 10^{-4*}$ & 9.38$\pm$1.93 & \textbf{57.40$\pm$3.25} & $-$64.03$\pm$2.55 & 26.00$\pm$1.47 & 2.00$\pm$0.82 & 0.37$\pm$0.52 & 808.55$\pm$372.74 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{fig14_mistral7b_generalization.pdf}
+    \caption{\textbf{Out-of-sample \texttt{Mistral-7B-v0.3} generalization (64 runs, mean$\pm$1 SD, $\mathrm{ddof}=0$, $n=3$ seeds, $K=20.97\mathrm{M}$/stage).} (A) Cross-architecture 4-domain accuracy ($^\dagger$non-ASLR \texttt{Qwen2.5-7B} entries vs.\ ASLR \texttt{Mistral-7B}). (B) Stage-1 SQL retention showing true $T_4 - T_1$ SQL deltas and the 112-token SentencePiece decode ceiling ($83.75\%$; \texttt{LoRA} and both \texttt{Depin-CF} variants overlap at $82.9\%$--$83.8\%$). (C) Public \texttt{MMLU}, \texttt{GSM8K}, and decimal math retention vs.\ frozen base. (D) Stage-1 anchor NLL across the LR grid ($n=1$; \texttt{LoRA} and \texttt{Depin-CF} overlap near $1.4$--$2.4$ for $\mathrm{lr}\le 10^{-3}$) and post-merge \texttt{WikiText-2} PPL ($n=3$, $p$ vs.\ \texttt{LoRA}).}
+    \label{fig:h12}
+\end{figure}
+\FloatBarrier
+
+\section{Discussion, Geometric Design Rules \& Limitations}
+
+\textbf{Design Rules.} First, \emph{surjective channel coverage outperforms greedy sensitivity}: at extreme sparsity ($0.2\%$--$0.8\%$) when single-task plasticity dominates, \texttt{Fisher-IP} replaces disconnected \texttt{Fisher-TopK} hubs with full short-axis coverage at identical parameter count. Second, \emph{coordinate sparsity protects unpracticed skills}: without replay, leaving $98.6\%$--$99.7\%$ of weights untouched avoids dense low-rank drift, and porous-media obstacles prevent overwriting high-sensitivity pretrained projections. Third, \emph{tile size interacts with $B_{\mathrm{crit}}$ and ASLR}: ASLR prevents sub-critical collapse while keeping $B < B_{\mathrm{crit}} = r(1 + \min(d_{\mathrm{out}}, d_{\mathrm{in}})/\max(d_{\mathrm{out}}, d_{\mathrm{in}}))$ eliminates long-axis channel blind spots across rectangular GQA/MLP layers. Fourth, \emph{bipartite expansion suits discrete symbols}: static \textbf{H3} falsification and opposing dynamic gradient-ordering signs show that grouping high-gradient neurons into blocks helps smooth visual manifolds but creates corner traps on discrete routing.
+
+\textbf{Limitations.} Seven caveats bound our claims: (1) All 7B tracks evaluate $n=3$ paired seeds (2~df), and reported $p$-values are uncorrected; moderate differences (e.g., $r=4$ \texttt{Depin-CFisher-IP} vs.\ $r=8$ \texttt{LoRA}, $p=0.3025$) should be interpreted conservatively (5-octave \texttt{WikiPPL} and 8-stage \texttt{AvgAcc$_8$} survive Holm--Bonferroni correction). (2) Reasoning and continual suites (\texttt{Titan-23}, \texttt{MathRet}, \texttt{T1}--\texttt{T8}) are synthetic structured benchmarks, and public retention slices are finite stratified subsets (200 \texttt{MMLU}, 100 \texttt{GSM8K}, 32--48 \texttt{WikiText-2} paragraphs). (3) Reported $19\%$--$32\%$ speedups measure single-layer Triton kernel latency ($N_{\mathrm{tok}}=1{,}024$), not end-to-end 7B wall-clock training time: full trajectories run $4\%$--$43\%$ slower than \texttt{LoRA} (Table~\ref{tab:systems}) because of frozen GEMMs, attention, 2-pass anchor+task tile-Fisher sweeps, and midpoint depinning. (4) The initial $r=8$ \texttt{Qwen2.5-7B} comparison mixed non-ASLR ($16\times 16$, \texttt{LoRA}) and ASLR ($8\times 8$) runs; matched-ASLR tracks at $r=16$ and on \texttt{Mistral-7B-v0.3} confirm robustness. (5) On \texttt{Mistral-7B-v0.3}, \texttt{LoRA} retains a $2.2$--$2.5\text{ pp}$ \texttt{MMLU} edge and ties \texttt{BWT}; on \texttt{Qwen2.5-7B} $r=32$, \texttt{LoRA} exhibits smaller \texttt{BWT} ($-1.11$ vs.\ $-2.64\text{ pp}$). (6) In-place 4-bit \texttt{NF4} merging relies on 1D \texttt{blocksize=64} absmax scales shared across adjacent tiles, and its Stage-1 LR calibration scored unmerged adapters; 2D tile-aligned quantization could reduce scale perturbation. (7) Pre-stage Fisher estimation adds modest overhead per continual stage ($\sim 102$~MB tile-Fisher buffer on 7B) relative to Fisher-free \texttt{LoRA}.
+
+\section{Conclusion}
+A 2D inertial invasion-percolation surrogate inspired by pinned-interface dynamics~\citep{KayalarErzan1999} resolves the trade-off between sensitivity, high-rank expressivity, and surjective short-axis channel coverage under bit-exact PEFT budgets. Augmented with porous-media obstacle solidification, Coulomb degree repulsion, vein sealing, perimeter depinning, and fused Triton \texttt{BSR-16}/\texttt{BSR-8} kernels, percolation adapters eliminate hub collapse, enable in-place 4-bit \texttt{NF4} merging ($34.48\%$ hybrid / $32.81\%$ sparse-only vs.\ \texttt{LoRA} $0.00\%$), and outperform \texttt{LoRA} and \texttt{RoSA} on accuracy and \texttt{WikiText-2} perplexity across 4-stage, 5-octave, 8-stage lifelong, and cross-architecture 7B benchmarks---with transparent trade-offs on \texttt{Mistral-7B} \texttt{MMLU} ($-2.50\text{ pp}$ at $8\times 8$, $-2.17\text{ pp}$ at $16\times 16$ vs.\ \texttt{LoRA}), $r=32$ \texttt{BWT}, and $4\%$--$43\%$ end-to-end 7B wall-clock overhead. Promising future directions include 2D tile-aligned low-bit quantization, scaling beyond 70B parameters, and multimodal continual adaptation.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
